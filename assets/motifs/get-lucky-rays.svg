@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="gl1" x1="0" y1="160" x2="640" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8B341" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFD97A" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#C9762B" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gl2" cx="0" cy="0" r="1" gradientTransform="translate(452 128) rotate(90) scale(150 300)">
+      <stop stop-color="#FFD97A" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#E8B341" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="320" fill="url(#gl2)"/>
+  <g stroke="url(#gl1)" stroke-width="1">
+    <path d="M452 128 640 30"/>
+    <path d="M452 128 640 72" opacity=".85"/>
+    <path d="M452 128 640 114" opacity=".7"/>
+    <path d="M452 128 640 156" opacity=".55"/>
+    <path d="M452 128 640 198" opacity=".4"/>
+    <path d="M452 128 640 240" opacity=".28"/>
+    <path d="M452 128 640 282" opacity=".18"/>
+  </g>
+  <g stroke="#E8B341" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M420 240v34M444 224v50M468 252v22M492 208v66M516 232v42M540 196v78M564 244v30M588 216v58M612 236v38"/>
+  </g>
+  <circle cx="452" cy="128" r="44" stroke="#FFD97A" stroke-opacity=".28" stroke-width="1"/>
+  <circle cx="452" cy="128" r="66" stroke="#FFD97A" stroke-opacity=".14" stroke-width="1"/>
+  <circle cx="452" cy="128" r="88" stroke="#FFD97A" stroke-opacity=".08" stroke-width="1"/>
+</svg>

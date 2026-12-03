@@ -1,8 +1,26 @@
-/* ERA 01 — DISCOVERY ERA
-   Warm brushed gold over matte black. Editorial uppercase, diagonal hatch,
-   restrained amber glow. The founding Daft Punk material. */
+/* ============================================================================
+   ERA 01 — DISCOVERY ERA
+   ----------------------------------------------------------------------------
+   Art direction: the founding material. A warm, die-cut record sleeve from the
+   retro-futurist 2000s — brushed brass over matte black vinyl, engraved gold
+   rules, a 135° diagonal hatch, and a single restrained amber bloom. No glass,
+   no mirror: the light is *printed* onto the surface, not shining through it.
 
-:root {
+   Palette   : warm black + gold #E8B341 + copper #C9762B
+   Typography: Chakra Petch, heavy editorial broadside — uppercase, wide-tracked
+               0.18em, 700 weight, large optical size, lining tabular numerals
+   Material  : matte black plate, gold hairline, diagonal brushed hatch,
+               engraved baseline, deep cool shadows
+   Motion    : decelerating, deliberate; Overdrive adds a slow ember pulse
+   Signature : the engraved gold baseline and the diagonal hatch
+   ============================================================================ */
+
+/* ----- Fonts: Discovery uses the bundled Chakra Petch (no new face) -------- */
+
+/* ============================================================================
+   1.0 PALETTE & MATERIAL TOKENS
+   ============================================================================ */
+:root:root {
   --dp-void: #060504;
   --dp-black: #0a0806;
   --dp-ink: #100c08;
@@ -10,29 +28,80 @@
   --dp-panel-solid: #16110c;
   --dp-panel-raised: rgba(35, 26, 16, 0.92);
   --dp-panel-sunken: rgba(12, 9, 6, 0.8);
+
+  /* Warm brass chrome — the era's reflective metal, not a neutral grey. */
+  --dp-chrome-hi: #ffe3a6;
+  --dp-chrome-mid: #c69b5c;
+  --dp-chrome-low: #7a5a30;
+  --dp-sheen: rgba(255, 236, 190, 0.07);
+
   --dp-line: rgba(255, 215, 140, 0.12);
   --dp-line-strong: rgba(255, 215, 140, 0.26);
+
   --dp-text: #fff7e8;
   --dp-text-soft: #d8c9ae;
   --dp-text-muted: #a4917a;
   --dp-text-dim: #746454;
+
   --dp-accent: #e8b341;
   --dp-accent-hi: #ffd97a;
   --dp-accent-soft: rgba(232, 179, 65, 0.15);
   --dp-accent-line: rgba(232, 179, 65, 0.5);
   --dp-secondary: #c9762b;
   --dp-glow: rgba(232, 179, 65, 0.32);
+
   --dp-topbar-bg: linear-gradient(180deg, rgba(28,21,12,.98), rgba(8,6,4,.98));
   --dp-sidebar-bg: linear-gradient(180deg, rgba(22,16,10,.97), rgba(8,6,4,.99));
   --dp-wordmark-color: #ffd97a;
   --dp-wordmark-glow: 0 0 20px rgba(232,179,65,.55);
+
+  /* Geometry — editorial square plates, not pills. */
   --dp-radius: 6px;
   --dp-radius-sm: 4px;
   --dp-radius-lg: 10px;
-  --dp-display-weight: 700;
-  --dp-display-spacing: 0.12em;
+  --dp-radius-pill: 6px;
+
+  /* Field (inputs/rows) material. */
+  --dp-field: rgba(11, 8, 6, 0.82);
+  --dp-field-hover: rgba(30, 22, 12, 0.92);
+  --dp-link: #ffd97a;
+
+  /* Motif — engraved gold diagonals, drawn under the content.
+
+     The motif URL is ABSOLUTE on purpose. A `url()` inside a custom property
+     is resolved by Chromium against a different base than a `url()` used
+     directly in `background-image`, and the relative form
+     `url("../assets/motifs/...")` was measured resolving to
+     `https://millennium.host/v1/themes/assets/motifs/...` -> HTTP 404. The
+     motif was silently missing in every era. The absolute theme-root URL is
+     the form that returns 200. */
+  --dp-motif: url("https://millennium.host/v1/themes/DaftPunk-Millennium/assets/motifs/discovery-chrome.svg");
+  --dp-motif-opacity: 0.5;
+  --dp-motif-size: min(760px, 62%) auto;
+  --dp-motif-position: right -24px top -12px;
 }
 
+/* ============================================================================
+   2.0 TYPOGRAPHIC VOICE
+   Editorial broadside: wide-set uppercase with a large optical size. Numbers
+   sit on the baseline as lining tabular figures for a "catalogue" feel.
+   ============================================================================ */
+:root:root {
+  --dp-display-weight: 700;
+  --dp-display-spacing: 0.18em;
+  --dp-display-transform: uppercase;
+  --dp-display-style: normal;
+  --dp-font-lettering: var(--dp-font-display, "Motiva Sans", "Segoe UI", sans-serif);
+  --dp-label-spacing: 0.14em;
+  --dp-numeric: tabular-nums lining-nums;
+
+  /* Deliberate, decelerating motion — no overshoot in the founding era. */
+  --dp-ease: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* ============================================================================
+   3.0 CANVAS — warm black, brass bloom, diagonal hatch
+   ============================================================================ */
 body.DesktopUI #root,
 body.DesktopUI .Root {
   background:
@@ -48,12 +117,76 @@ body.DesktopUI .Root {
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.026) 0 1px, transparent 1px 12px);
 }
 
+/* Motif composition: engraved gold diagonals at the top-right, screened onto
+   the warm canvas and repeated as a faint second register lower-left. */
+body.DesktopUI .LibraryHome::before {
+  mix-blend-mode: screen;
+  opacity: var(--dp-motif-opacity);
+}
+
+body.DesktopUI .LibraryHome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -60px;
+  bottom: -40px;
+  width: min(520px, 44%);
+  height: 220px;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: var(--dp-motif);
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: screen;
+  transform: scaleX(-1);
+}
+
+/* ============================================================================
+   4.0 HEADER & NAVIGATION — engraved gold baseline
+   ============================================================================ */
 .TopBar {
   background:
     linear-gradient(180deg, rgba(28, 21, 12, 0.98), rgba(8, 6, 4, 0.98)) !important;
   box-shadow:
     inset 0 -1px 0 rgba(232, 179, 65, 0.2),
     0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Square nav buttons with an engraved baseline when selected. */
+body.DesktopUI .SuperNav .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton {
+  border-radius: 0;
+  letter-spacing: 0.14em;
+}
+
+body.DesktopUI .SuperNavMenu.Selected .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton.Selected {
+  border-radius: 0;
+  box-shadow:
+    inset 0 -2px 0 #ffd97a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+/* ============================================================================
+   5.0 CARDS — matte plate, gold hairline, engraved top highlight
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 215, 140, 0.12);
+  background-image:
+    linear-gradient(180deg, rgba(255, 236, 190, 0.05), rgba(255, 236, 190, 0) 42%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 8px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.1),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+body.DesktopUI .LibraryItemBox:hover {
+  border-color: rgba(255, 217, 122, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.16),
+    0 18px 40px rgba(0, 0, 0, 0.62),
+    0 0 24px -10px var(--dp-glow);
 }
 
 .LibraryItemBox {
@@ -68,4 +201,143 @@ body.DesktopUI .Root {
     0 18px 40px rgba(0, 0, 0, 0.6),
     0 0 0 1px var(--dp-accent-line),
     0 0 26px -4px var(--dp-glow);
+}
+
+/* ============================================================================
+   6.0 PLAY BAR & DETAILS PANELS — gold rule, no gradient bloom
+   ============================================================================ */
+body.DesktopUI .PlayBar {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 215, 140, 0.14);
+}
+
+body.DesktopUI .AppDetailsSection,
+body.DesktopUI .AppDetailsSection .Section {
+  border-radius: 4px;
+  border-color: rgba(255, 215, 140, 0.16);
+  background-image:
+    linear-gradient(180deg, rgba(255, 236, 190, 0.03), rgba(255, 236, 190, 0) 46%);
+}
+
+body.DesktopUI .BottomBarContainer,
+body.DesktopUI .BottomBar,
+body.DesktopUI .URLBarReplacement {
+  border-top: 1px solid rgba(255, 215, 140, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body.DesktopUI .AdvancedSearchPane {
+  border-radius: 2px;
+  border-color: rgba(255, 215, 140, 0.28);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+}
+
+body.DesktopUI .AdvancedSearchPane .DialogHeader {
+  border-bottom: 1px solid rgba(255, 215, 140, 0.24);
+  letter-spacing: 0.18em;
+}
+
+body.DesktopUI .GameListEntryContainer.Selected,
+body.DesktopUI .GameListHomeAndSearch .HomeBox.Selected {
+  box-shadow: inset 3px 0 0 #ffd97a !important;
+}
+
+/* ============================================================================
+   7.0 LETTERING & NUMBERS — the broadside voice applied
+   ============================================================================ */
+body.DesktopUI .SectionName,
+body.DesktopUI .LibraryHome .SectionHeader,
+body.DesktopUI .LibraryHome h2,
+body.DesktopUI .AppDetailsSection h2,
+body.DesktopUI .DialogHeader,
+body.DesktopUI .notificationGeneralHeader,
+body.DesktopUI .HeaderPageControls .Name,
+body.DesktopUI .UpdatesContainer .Name {
+  font-family: var(--dp-font-lettering);
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* The sidebar wordmark reads as an engraved brass plate. */
+body.DesktopUI .LeftListSizableContainer::before,
+body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::before {
+  font-family: var(--dp-font-lettering);
+  letter-spacing: 0.2em;
+}
+
+/* Numeric readouts (downloads, timers, stats) sit on the lining baseline. */
+body.DesktopUI .DownloadProgressBar,
+body.DesktopUI .NavTimer,
+body.DesktopUI .NavTimer .Message,
+body.DesktopUI .EventTimeSpan,
+body.DesktopUI .DownloadsPage .SingleStat .Value,
+body.DesktopUI .SingleStatText {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   8.0 FRIENDS & CHAT — engraved rules, square tabs
+   ============================================================================ */
+.friendsui-container .ChatTabs.titleBarContainer,
+.friendsui-container .titleBarContainer,
+.friendsui-container .ChatTabs {
+  border-bottom: 1px solid rgba(255, 215, 140, 0.2);
+}
+
+.friendsui-container .ChatTab,
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  border-radius: 0;
+}
+
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  box-shadow: inset 0 -2px 0 #ffd97a;
+}
+
+.friendsui-container .ChatMessageBlock:hover {
+  background: rgba(232, 179, 65, 0.08) !important;
+  box-shadow: inset 2px 0 0 #e8b341;
+}
+
+.friendsui-container .chatEntry.Panel {
+  border-top: 1px solid rgba(255, 215, 140, 0.18);
+}
+
+.friendsui-container .chatTextarea,
+.friendsui-container .reaction {
+  border-radius: 2px !important;
+}
+
+.friendsui-container .friendListHeaderContainer .playerName,
+.friendsui-container .friendListHeaderContainer .gameName {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   9.0 MOTION PERSONALITY
+   Deliberate deceleration everywhere. In Overdrive the wordmark breathes with a
+   slow brass ember pulse; it is gated to Overdrive by --dp-star-duration and
+   disabled entirely by prefers-reduced-motion.
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox,
+body.DesktopUI .AppDetailsSection,
+body.DesktopUI .PlayBar {
+  transition-timing-function: var(--dp-ease);
+}
+
+@keyframes dp-discovery-ember {
+  0%, 100% { text-shadow: var(--dp-wordmark-glow); }
+  50% { text-shadow: 0 0 26px rgba(232, 179, 65, 0.8); }
+}
+
+body.DesktopUI .LeftListSizableContainer::before,
+body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::before {
+  animation: dp-discovery-ember var(--dp-star-duration, 0s) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.DesktopUI .LeftListSizableContainer::before,
+  body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::before {
+    animation: none;
+  }
 }

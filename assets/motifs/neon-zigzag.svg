@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="ng1" x1="0" y1="0" x2="640" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4FD8" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#B44DFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4FE3EE" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="ng2" x1="640" y1="0" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FE3EE" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ng1)" stroke-width="2" stroke-linejoin="round">
+    <path d="M0 214 92 122l64 64 84-84 72 72 78-78 70 70 74-74 106 106" opacity=".9"/>
+    <path d="M0 244 92 152l64 64 84-84 72 72 78-78 70 70 74-74 106 106" opacity=".4"/>
+  </g>
+  <g stroke="url(#ng2)" stroke-width="1" opacity=".55">
+    <path d="M28 288 120 196l64 64 84-84 72 72 78-78 70 70 74-74 50 50"/>
+    <path d="M88 300 180 208l64 64 84-84"/>
+  </g>
+  <g fill="#FFB3F0">
+    <circle cx="92" cy="122" r="2.4"/>
+    <circle cx="240" cy="102" r="2"/>
+    <circle cx="390" cy="96" r="1.8" opacity=".8"/>
+    <circle cx="534" cy="128" r="1.5" opacity=".6"/>
+  </g>
+</svg>

@@ -4,3 +4,5 @@ node_modules/
 *.rar
 *.log
 assets/previews/.cache/
+# Local defect screenshots (multi-MB PNGs kept for the owner, not for release)
+bugs/

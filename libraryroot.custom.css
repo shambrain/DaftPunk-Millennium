@@ -42,6 +42,13 @@
   --dp-sidebar-bg: linear-gradient(180deg, rgba(13, 13, 17, 0.97), rgba(6, 6, 8, 0.99));
   --dp-wordmark-color: var(--dp-chrome-hi);
   --dp-wordmark-glow: 0 0 18px var(--dp-glow);
+  --dp-field: rgba(8, 8, 12, 0.78);
+  --dp-field-hover: rgba(20, 20, 27, 0.9);
+  --dp-motif: url("assets/motifs/discovery-chrome.svg");
+  --dp-motif-opacity: 0.42;
+  --dp-motif-size: min(680px, 56%) auto;
+  --dp-motif-position: right 12px top 8px;
+  --dp-link: var(--dp-accent-hi);
 
   /* --- Semantic colours (never erased) --------------------------------- */
   --dp-online: #57d68d;
@@ -257,26 +264,81 @@ body.DesktopUI::before {
   filter: drop-shadow(0 0 8px var(--dp-glow));
 }
 
+/* Brand lockup: the 48x48 visor mark was being painted at 19px, where its
+   gold lines merged into a smudge. Give it room to read, set the wordmark in
+   the era's ink, and keep Steam's own logo hidden behind it. */
 .SteamButton {
-  background: url("assets/mark-visor.svg") left center / 19px 19px no-repeat;
+  background: url("assets/mark-visor.svg") left center / 22px 22px no-repeat;
+  padding-left: 28px;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--dp-chrome-hi);
+  font-family: var(--dp-font-display, "Motiva Sans", sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   border-radius: var(--dp-radius-sm);
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.5));
+}
+
+.SteamButton:hover {
+  color: var(--dp-accent-hi);
 }
 
 .SteamButton svg.Logo {
   opacity: 0;
 }
 
-/* The native menu bar stays functional but recedes into the chrome. */
+/* The native menu bar stays functional and legible. The old rule dimmed the
+   whole bar to 0.62 opacity, which composited to Steam's grey and made the
+   menu look unthemed; use the era ink instead of an opacity trick. */
 .RootMenuBar {
-  opacity: 0.62;
+  opacity: 1;
+  color: var(--dp-text-muted);
   font-size: 11px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  transition: opacity var(--dp-fast) var(--dp-ease);
+  transition: color var(--dp-fast) var(--dp-ease);
 }
 
 .RootMenuBar:hover {
-  opacity: 1;
+  color: var(--dp-chrome-hi);
+}
+
+.RootMenuBar .MenuButton,
+.RootMenuBar .MenuWrapper {
+  color: inherit;
+}
+
+/* In-client window controls. Steam tags these `.windowControlButton` /
+   `title-area-icon`, not `.TitleBarControls .Button`, so the previous rule
+   never matched and the buttons kept Steam's grey. */
+.windowControlButton,
+.title-area-icon {
+  color: var(--dp-text-muted) !important;
+  border-radius: var(--dp-radius-sm) !important;
+  transition:
+    color var(--dp-fast) var(--dp-ease),
+    background var(--dp-fast) var(--dp-ease);
+}
+
+.windowControlButton:hover,
+.title-area-icon:hover {
+  background: var(--dp-sheen) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+.windowControlButton.closeButton:hover,
+.title-area-icon.closeButton:hover {
+  background: rgba(214, 69, 69, 0.9) !important;
+  color: #ffffff !important;
+}
+
+.windowControlButton:focus-visible,
+.title-area-icon:focus-visible {
+  outline: 2px solid var(--dp-accent-hi);
+  outline-offset: -2px;
 }
 
 /* ============================================================================
@@ -605,7 +667,7 @@ body.DesktopUI::before {
 .PlayBar,
 ._3fLo166MlaNqP8r8tTyRz.PlayBar {
   background:
-    linear-gradient(90deg, rgba(15, 15, 19, 0.96), rgba(9, 9, 12, 0.9)),
+    linear-gradient(90deg, var(--dp-panel-raised), var(--dp-panel-sunken)),
     var(--dp-panel);
   border: 1px solid var(--dp-line);
   border-radius: var(--dp-radius);
@@ -700,7 +762,7 @@ body.DesktopUI::before {
 .ModalPosition_Content,
 .DialogContent {
   background:
-    linear-gradient(180deg, rgba(20, 20, 26, 0.98), rgba(10, 10, 13, 0.98));
+    linear-gradient(180deg, var(--dp-panel-raised), var(--dp-panel-sunken));
   border: 1px solid var(--dp-line-strong);
   border-radius: var(--dp-radius-lg);
   box-shadow:
@@ -898,4 +960,789 @@ a,
   .LibraryHome .SectionHeader {
     letter-spacing: 0.04em;
   }
+}
+
+/* ============================================================================
+   DAFT PUNK MILLENNIUM 4.0 — SURFACE COVERAGE
+   ----------------------------------------------------------------------------
+   Runtime-verified default Steam plates that survived the 3.0 build:
+     #22242a  `.AppDetailsTransitionGroup` (Library Home / game details)
+     #3f4047  `.AdvancedSearchPane`
+     #52535b  `button.DialogDropDown`
+     #171d25  `.BottomBar`, `.URLBarReplacement`
+     #1aa9ff  client alert banner (white text at 2.7:1)
+   Every plate is re-materialised with the active era's tokens.
+   ============================================================================ */
+
+/* The era motif is drawn under the content, never over the cards. */
+body.DesktopUI .LibraryHome {
+  position: relative;
+  isolation: isolate;
+}
+
+body.DesktopUI .LibraryHome::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--dp-motif-opacity);
+  background-image: var(--dp-motif);
+  background-repeat: no-repeat;
+  background-position: var(--dp-motif-position);
+  background-size: var(--dp-motif-size);
+}
+
+body.DesktopUI .AppDetailsTransitionGroup,
+body.DesktopUI .AppDetailsOverlayTransitionGroup,
+body.DesktopUI .AppDetailsMain,
+body.DesktopUI .Container.AppDetailsMain {
+  background: transparent !important;
+}
+
+body.DesktopUI .MainPanel {
+  background:
+    linear-gradient(180deg, rgba(12, 12, 16, 0.34) 0%, rgba(5, 5, 7, 0.66) 100%) !important;
+  border-left: 1px solid var(--dp-line);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+body.DesktopUI .LocalContentContainer,
+body.DesktopUI .ContentFrame,
+body.DesktopUI .Wrapper {
+  background: transparent;
+}
+
+body.DesktopUI .LibraryHome,
+body.DesktopUI .UpdatesContainer,
+body.DesktopUI .Showcase,
+body.DesktopUI .ShowcaseOuter,
+body.DesktopUI .PageableContainer,
+body.DesktopUI .BoxCarousel,
+body.DesktopUI .Sortable {
+  background-color: transparent !important;
+}
+
+body.DesktopUI .LibraryHome .Panel:not(.LibraryItemBox),
+body.DesktopUI .Showcase .Panel,
+body.DesktopUI .UpdatesContainer .Panel {
+  background-color: transparent;
+}
+
+/* Section headings carry an era light rule. */
+body.DesktopUI .UpdatesContainer .Name,
+body.DesktopUI .HeaderPageControls .Name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .UpdatesContainer .Name::before,
+body.DesktopUI .HeaderPageControls .Name::before {
+  box-shadow: 0 0 12px var(--dp-glow);
+}
+
+body.DesktopUI .EventSummaryType,
+body.DesktopUI .EventSummaryText,
+body.DesktopUI .EventSummaryContainer {
+  color: var(--dp-text-soft) !important;
+}
+
+body.DesktopUI .EventSummaryType {
+  color: var(--dp-accent-hi) !important;
+}
+
+body.DesktopUI .EventTimeSpan,
+body.DesktopUI .EventTimeSpan span {
+  background: linear-gradient(180deg, var(--dp-accent-hi), var(--dp-accent)) !important;
+  color: #08080a !important;
+  border-radius: var(--dp-radius-sm);
+  box-shadow: 0 6px 16px -8px var(--dp-glow);
+  text-shadow: none;
+}
+
+body.DesktopUI .EventTimeSpan span {
+  background: transparent !important;
+}
+
+/* Selected navigation: a gold-underlined plate, not a solid highlighter bar.
+   The previous rule filled the whole word with accent gold and dark text,
+   which read as an unrelated button sitting in the tab row. */
+body.DesktopUI .SuperNavMenu.Selected .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton.Selected,
+body.DesktopUI .MenuWrapper.Selected .MenuButton,
+body.DesktopUI .SuperNav .MenuButton[aria-selected="true"] {
+  color: var(--dp-accent-hi) !important;
+  background:
+    linear-gradient(180deg, var(--dp-accent-soft), rgba(255, 255, 255, 0.02)) !important;
+  border-radius: var(--dp-radius-sm) !important;
+  box-shadow:
+    inset 0 -2px 0 var(--dp-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+body.DesktopUI .SuperNavMenu.Selected .MenuButton::after,
+body.DesktopUI .MenuWrapper.Selected .MenuButton::after {
+  display: none !important;
+}
+
+body.DesktopUI .AccountMenu,
+body.DesktopUI .AccountMenu > div,
+body.DesktopUI .WalletBalance,
+body.DesktopUI .accountName,
+body.DesktopUI .personaName {
+  color: var(--dp-text-soft) !important;
+}
+
+body.DesktopUI .AccountMenu .WalletBalance {
+  color: var(--dp-text-muted) !important;
+}
+
+/* Bottom utility bar. */
+body.DesktopUI .BottomBarContainer,
+body.DesktopUI .BottomBar,
+body.DesktopUI .URLBarReplacement {
+  background:
+    linear-gradient(180deg, rgba(12, 12, 16, 0.96), rgba(5, 5, 7, 0.99)) !important;
+  border-top: 1px solid var(--dp-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body.DesktopUI .AddGameButton,
+body.DesktopUI .DownloadStatus,
+body.DesktopUI .DownloadStatusContent,
+body.DesktopUI .Queue,
+body.DesktopUI .FriendsListButton,
+body.DesktopUI .BottomBar .Button {
+  background: transparent !important;
+  color: var(--dp-text-soft) !important;
+  border-radius: var(--dp-radius-sm);
+}
+
+body.DesktopUI .AddGameButton:hover,
+body.DesktopUI .DownloadStatus:hover,
+body.DesktopUI .FriendsListButton:hover {
+  background: var(--dp-sheen) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+/* URL bar text sat at 3.9:1 on the new dock. */
+body.DesktopUI .URLBar,
+body.DesktopUI .URLBarReplacement,
+body.DesktopUI .URLBar *,
+body.DesktopUI .URLBarReplacement * {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .URLBar .URL,
+body.DesktopUI .URLBarReplacement .URL {
+  color: var(--dp-text-soft) !important;
+}
+
+/* Alert banner: era surface with legible type. */
+body.DesktopUI .Alert,
+body.DesktopUI .ActionAlert,
+body.DesktopUI .Alert .Content {
+  background:
+    linear-gradient(100deg, rgba(8, 8, 10, 0.98), rgba(30, 26, 18, 0.98)) !important;
+  border-top: 1px solid var(--dp-accent-line);
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .Alert .PrimaryMessage,
+body.DesktopUI .Alert .SecondaryMessage,
+body.DesktopUI .Alert .PatchNotesLink,
+body.DesktopUI .ActionAlert .PrimaryMessage,
+body.DesktopUI .ActionAlert .SecondaryMessage {
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .Alert .SecondaryMessage,
+body.DesktopUI .ActionAlert .SecondaryMessage {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .Alert .PatchNotesLink {
+  color: var(--dp-accent-hi) !important;
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------------------------
+   ADVANCED SEARCH / FILTERS
+   ---------------------------------------------------------------------------- */
+
+body.DesktopUI .AdvancedSearchContainer,
+body.DesktopUI .AdvancedSearchPaneContainer {
+  background: transparent !important;
+}
+
+body.DesktopUI .AdvancedSearchPane {
+  background:
+    linear-gradient(180deg, rgba(20, 20, 27, 0.98), rgba(8, 8, 11, 0.99)) !important;
+  border: 1px solid var(--dp-line-strong);
+  border-radius: var(--dp-radius);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .AdvancedSearchPane .DialogHeader {
+  color: var(--dp-chrome-hi);
+}
+
+body.DesktopUI .AdvancedSearchPane .Filters,
+body.DesktopUI .AdvancedSearchPane .FilterArea,
+body.DesktopUI .AdvancedSearchPane .FilterBucket {
+  background: transparent !important;
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI button.DialogDropDown,
+body.DesktopUI .DialogDropDown,
+body.DesktopUI .AdvancedSearchPane .DialogInput,
+body.DesktopUI .AdvancedSearchPane .DialogInput_Wrapper {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line-strong) !important;
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .DialogDropDown_CurrentDisplay,
+body.DesktopUI .DialogDropDown_Arrow {
+  color: var(--dp-text-soft) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   LIBRARY RAIL
+   ---------------------------------------------------------------------------- */
+
+body.DesktopUI .GameListHomeAndSearch .HomeBox.Selected,
+body.DesktopUI .GameListHomeAndSearch .Bar.Selected,
+body.DesktopUI .LeftListSizableContainer .HomeBox.Selected,
+body.DesktopUI .GameListEntryContainer.Selected {
+  background:
+    linear-gradient(90deg, var(--dp-accent-soft), rgba(255, 255, 255, 0.02) 74%, transparent) !important;
+  box-shadow:
+    inset 3px 0 0 var(--dp-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .GameListEntryContainer .Label,
+body.DesktopUI .GameListEntryContainer .Name {
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .GameListEntryContainer.Selected .Label,
+body.DesktopUI .GameListEntryContainer.Selected .Name {
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .LeftListSizableContainer input,
+body.DesktopUI .GameListHomeAndSearch input,
+body.DesktopUI .LeftListSizableContainer .SearchInput,
+body.DesktopUI .GameListHomeAndSearch .SearchInput {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line) !important;
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI input::placeholder,
+body.DesktopUI .DialogInput::placeholder {
+  color: var(--dp-text-dim) !important;
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   GAME DETAILS
+   ---------------------------------------------------------------------------- */
+
+body.DesktopUI .AppDetailsSection,
+body.DesktopUI .AppDetailsSection .Section,
+body.DesktopUI .AppDetailsAchievements,
+body.DesktopUI .AppDetailsActivity,
+body.DesktopUI .AppDetailsWorkshop,
+body.DesktopUI .AppDetailsDLC {
+  background:
+    linear-gradient(180deg, var(--dp-panel), var(--dp-panel-sunken)) !important;
+  border: 1px solid var(--dp-line) !important;
+  border-radius: var(--dp-radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 38px -28px rgba(0, 0, 0, 0.9);
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .AppDetailsSection .SectionHeader,
+body.DesktopUI .AppDetailsSection h2,
+body.DesktopUI .AppDetailsAchievements h2,
+body.DesktopUI .AppDetailsActivity h2 {
+  color: var(--dp-chrome-mid) !important;
+}
+
+body.DesktopUI .AppDetailsMain,
+body.DesktopUI .AppDetailsMain p,
+body.DesktopUI .AppDetailsMain .Description,
+body.DesktopUI .AppDetailsMain .AppDetailsDescription {
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .AppDetailsMain a,
+body.DesktopUI .AppDetailsMain .Link,
+body.DesktopUI .AppDetailsMain .ExternalLink {
+  color: var(--dp-link) !important;
+}
+
+body.DesktopUI .AppDetailsMain a:hover,
+body.DesktopUI .AppDetailsMain .Link:hover {
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .ActivityFeedContainer,
+body.DesktopUI .ActivityFeedContainer .Panel,
+body.DesktopUI .UserReviews,
+body.DesktopUI .Review {
+  background: transparent;
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .ActivityFeedContainer textarea,
+body.DesktopUI .ActivityFeedContainer input,
+body.DesktopUI .UserReviews textarea {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line) !important;
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   DOWNLOADS, MENUS, TOOLTIPS
+   ---------------------------------------------------------------------------- */
+
+body.DesktopUI .DownloadsPage,
+body.DesktopUI .DownloadsContainer,
+body.DesktopUI .DownloadQueue,
+body.DesktopUI .DownloadQueueItem,
+body.DesktopUI .DownloadsPage .Panel {
+  background: transparent !important;
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .DownloadItem,
+body.DesktopUI .DownloadQueueItem {
+  background: var(--dp-panel) !important;
+  border: 1px solid var(--dp-line);
+  border-radius: var(--dp-radius-sm);
+}
+
+body.DesktopUI .DownloadItem:hover,
+body.DesktopUI .DownloadQueueItem:hover {
+  border-color: var(--dp-accent-line);
+  background: rgba(26, 26, 34, 0.62) !important;
+}
+
+body.DesktopUI .DownloadProgressBarContainer,
+body.DesktopUI .DownloadProgressBar_ProgressBarContainer {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-radius: var(--dp-radius-pill);
+}
+
+body.DesktopUI .DownloadProgressBar,
+body.DesktopUI .DownloadProgressBar_Value {
+  background: linear-gradient(90deg, var(--dp-accent), var(--dp-secondary)) !important;
+  border-radius: var(--dp-radius-pill);
+}
+
+body.DesktopUI .ContextMenuPopupBody,
+body.DesktopUI .PopupMenuBody,
+body.DesktopUI .PopupMenu,
+body.DesktopUI .DesktopPopup,
+body.DesktopUI .BasicUIContextMenu,
+body.DesktopUI .contextMenu,
+body.DesktopUI .menu,
+body.DesktopUI .MenuPopupBody {
+  background:
+    linear-gradient(180deg, rgba(18, 18, 24, 0.99), rgba(7, 7, 10, 0.99)) !important;
+  border: 1px solid var(--dp-line-strong) !important;
+  border-radius: var(--dp-radius);
+  color: var(--dp-text) !important;
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.DesktopUI .contextMenuItem,
+body.DesktopUI .contextMenuGameItem,
+body.DesktopUI .PopupMenuItem,
+body.DesktopUI .menuItem,
+body.DesktopUI .MenuItem {
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text-soft) !important;
+}
+
+body.DesktopUI .contextMenuItem:hover,
+body.DesktopUI .contextMenuGameItem:hover,
+body.DesktopUI .PopupMenuItem:hover,
+body.DesktopUI .menuItem:hover,
+body.DesktopUI .MenuItem:hover {
+  background: var(--dp-accent-soft) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .tool-tip,
+body.DesktopUI .ToolTip,
+body.DesktopUI .tooltip,
+body.DesktopUI .Tooltip,
+body.DesktopUI .tooltipContent,
+body.DesktopUI .TooltipContent {
+  background: var(--dp-panel-solid) !important;
+  border: 1px solid var(--dp-line-strong) !important;
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+/* ----------------------------------------------------------------------------
+   MODALS / NOTIFICATIONS / TEXT SAFETY
+   ---------------------------------------------------------------------------- */
+
+body.DesktopUI .ModalPosition_Content,
+body.DesktopUI .DialogContent,
+body.DesktopUI .FullModalOverlay .DialogContent,
+body.DesktopUI .ModalDialogPopup .DialogContent {
+  background:
+    linear-gradient(180deg, rgba(22, 22, 29, 0.99), rgba(8, 8, 11, 0.99)) !important;
+  border: 1px solid var(--dp-line-strong);
+  border-radius: var(--dp-radius-lg);
+  color: var(--dp-text);
+}
+
+body.DesktopUI .notificationToast,
+body.DesktopUI .NotificationToast,
+body.DesktopUI .toastContent {
+  background:
+    linear-gradient(180deg, rgba(22, 22, 29, 0.99), rgba(8, 8, 11, 0.99)) !important;
+  border: 1px solid var(--dp-line-strong);
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .LibraryHome,
+body.DesktopUI .AppDetailsMain {
+  color: var(--dp-text-soft);
+}
+
+body.DesktopUI .LibraryHome .SectionHeader,
+body.DesktopUI .LibraryHome h2,
+body.DesktopUI .LibraryHome .Label,
+body.DesktopUI .LibraryHome .Name,
+body.DesktopUI .LibraryHome .Title {
+  color: var(--dp-chrome-hi);
+}
+
+body.DesktopUI .LibraryHome .Subtitle,
+body.DesktopUI .LibraryHome .SubText,
+body.DesktopUI .LibraryHome .Description,
+body.DesktopUI .LibraryHome .Meta,
+body.DesktopUI .LibraryHome .Date,
+body.DesktopUI .LibraryHome .Count,
+body.DesktopUI .LibraryHome .ItemCount,
+body.DesktopUI .LibraryHome .SortBy {
+  color: var(--dp-text-muted) !important;
+}
+
+/* Era chrome detail on content cards: a single hairline, no white wash. */
+body.DesktopUI .LibraryItemBox {
+  border: 1px solid var(--dp-line);
+}
+
+/* Keep the frame legible in every era even when the palette is very dark. */
+body.DesktopUI::after {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.22),
+    inset 0 0 90px rgba(0, 0, 0, 0.55);
+}
+
+/* ============================================================================
+   4.0 ROUND 2 — RESIDUAL STOCK PLATES
+   Same runtime findings as Harmony+: the rail collection button, the advanced
+   search action row, the rail search header and partner event rows all kept
+   Steam's charcoal because they are separate components.
+   ============================================================================ */
+
+body.DesktopUI .LeftListSizableContainer .Bar,
+body.DesktopUI .GameListHomeAndSearch .Bar,
+body.DesktopUI .CollectionBar .Bar,
+body.DesktopUI .LeftListSizableContainer .HomeBox,
+body.DesktopUI .GameListHomeAndSearch .HomeBox,
+body.DesktopUI .CollectionBar a.Bar {
+  background: transparent !important;
+}
+
+body.DesktopUI .CollectionBar .Bar:hover,
+body.DesktopUI .CollectionBar .Bar.Selected,
+body.DesktopUI .CollectionBar a.Bar:hover,
+body.DesktopUI .CollectionBar a.Bar.Selected {
+  background:
+    linear-gradient(90deg, var(--dp-accent-soft), rgba(255, 255, 255, 0.02) 74%, transparent) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .CollectionIcon,
+body.DesktopUI .CollectionIcon > div {
+  background: transparent !important;
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .AdvancedSearchPane .DialogButton,
+body.DesktopUI .AdvancedSearchPane button.DialogButton,
+body.DesktopUI .AdvancedSearchPane .Buttons button,
+body.DesktopUI .AdvancedSearchPane .Buttons > div {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line-strong) !important;
+  color: var(--dp-text) !important;
+  border-radius: var(--dp-radius-sm);
+}
+
+body.DesktopUI .AdvancedSearchPane .DialogButton.Primary,
+body.DesktopUI .AdvancedSearchPane .Buttons .DialogButton.Primary {
+  background: linear-gradient(180deg, var(--dp-accent-hi), var(--dp-accent)) !important;
+  border-color: var(--dp-accent) !important;
+  color: #08080a !important;
+}
+
+body.DesktopUI .SearchBar .MenuHeader,
+body.DesktopUI .SearchBar .MenuHeader > span {
+  background: transparent !important;
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .SearchBar .ViewName {
+  color: var(--dp-text-soft) !important;
+}
+
+body.DesktopUI .PartnerEventRowCapsule,
+body.DesktopUI .PartnerEventRowCapsule_Container,
+body.DesktopUI .PartnerEventRowCapsule_MainImageContainer {
+  background: var(--dp-panel) !important;
+  border-radius: var(--dp-radius-sm);
+}
+
+body.DesktopUI .PartnerEventRowCapsule:hover,
+body.DesktopUI .PartnerEventRowCapsule_Container:hover {
+  background: rgba(26, 26, 34, 0.78) !important;
+}
+
+body.DesktopUI .GameIconAndName .Container,
+body.DesktopUI .GameIconAndName img {
+  background-color: transparent !important;
+}
+
+body.DesktopUI .NavTimer {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line);
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .NavTimer .Message {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .TitleBarControls .Button {
+  background: transparent !important;
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .TitleBarControls .Button:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+/* ============================================================================
+   4.0 ROUND 3 — GAME DETAILS GLASS BODY
+   `.Body.ScrollContainer.Glassy` keeps Steam's opaque #24282f behind the whole
+   details page; muted labels sat at ~4.2:1 on it.
+   ============================================================================ */
+
+body.DesktopUI .AppDetailsTransitionGroup .Glassy,
+body.DesktopUI .AppDetailsTransitionGroup .ScrollContainer,
+body.DesktopUI .AppDetailsTransitionGroup .Body {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body.DesktopUI .AppDetailsMain .GameDescription,
+body.DesktopUI .AppDetailsMain .GameDescription p,
+body.DesktopUI .AppDetailsMain .GameDescription div,
+body.DesktopUI .AppDetailsMain .Label,
+body.DesktopUI .AppDetailsMain .ShowMore,
+body.DesktopUI .AppDetailsMain .TextButton,
+body.DesktopUI .AppDetailsMain .UnlockedLabelPercent,
+body.DesktopUI .AppDetailsMain .BadgeLevel,
+body.DesktopUI .AppDetailsMain .CardsLeft {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .AppDetailsMain .ShowMore:hover,
+body.DesktopUI .AppDetailsMain .TextButton:hover {
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .AppDetailsMain .Label + div,
+body.DesktopUI .AppDetailsMain .Label ~ span {
+  color: var(--dp-text-soft) !important;
+}
+
+/* ============================================================================
+   4.0 ROUND 5 — STOCK GRADIENT SHELL
+   Library Home paints Steam's blue-grey gradients (`#2d333c → #23272d →
+   #171d25`) on `.AppDetailsMain > .Container` and `.UpdatesContainer`. They are
+   background-images, so they survived every colour pass and cooled the warm
+   eras. Cleared here and replaced with the era wash.
+   ============================================================================ */
+
+body.DesktopUI .AppDetailsMain > .Container,
+body.DesktopUI .AppDetailsMain .Body,
+body.DesktopUI .AppDetailsMain .ScrollContainer,
+body.DesktopUI .UpdatesContainer,
+body.DesktopUI .UpdatesContainer .Pane,
+body.DesktopUI .UpdatesContainer .PageableContainer {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+body.DesktopUI .AppDetailsMain {
+  background-image:
+    radial-gradient(1100px 520px at 78% -18%, var(--dp-accent-soft), transparent 70%) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ============================================================================
+   4.0 ROUND 4 — DOWNLOADS
+   The downloads view carries its own semantic classes and inherits no material
+   from the shell. Queue controls were still Steam's #3d4450 plate because
+   `.Button.DialogButton.Secondary` outranks the plain `.DialogButton` rule.
+   Every value below reads from era tokens, so all seven eras apply.
+   ============================================================================ */
+
+body.DesktopUI .DialogButton.Secondary,
+body.DesktopUI button.DialogButton.Secondary,
+body.DesktopUI .Button.DialogButton {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line-strong) !important;
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .DialogButton.Secondary:hover,
+body.DesktopUI button.DialogButton.Secondary:hover,
+body.DesktopUI .Button.DialogButton:hover {
+  background: var(--dp-field-hover) !important;
+  border-color: var(--dp-accent-line) !important;
+  color: var(--dp-chrome-hi) !important;
+}
+
+body.DesktopUI .DownloadsPage {
+  background-image:
+    var(--dp-motif, none),
+    radial-gradient(900px 420px at 88% -14%, var(--dp-accent-soft), transparent 68%) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: var(--dp-motif-position, right -80px top -120px), center !important;
+  background-size: var(--dp-motif-size, min(1200px, 84%) auto), auto !important;
+}
+
+body.DesktopUI .DownloadsPage .TopSection {
+  background:
+    linear-gradient(180deg, var(--dp-panel), var(--dp-panel-sunken)) !important;
+  border: 1px solid var(--dp-line);
+  border-radius: var(--dp-radius);
+  box-shadow:
+    inset 0 1px 0 var(--dp-sheen),
+    0 18px 44px -26px rgba(0, 0, 0, 0.9);
+}
+
+body.DesktopUI .DownloadsPage .DownloadGraph,
+body.DesktopUI .DownloadsPage .GraphAndStats {
+  background: transparent !important;
+}
+
+body.DesktopUI .DownloadsPage .LegendText,
+body.DesktopUI .DownloadsPage .Stat,
+body.DesktopUI .DownloadsPage .ProgressDetails,
+body.DesktopUI .DownloadsPage .DetailsAndType {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .DownloadsPage .SingleStat .Value,
+body.DesktopUI .DownloadsPage .SingleStatText {
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .DownloadsPage .SectionItem,
+body.DesktopUI .DownloadsPage .SectionItemWrapper {
+  background: transparent !important;
+}
+
+body.DesktopUI .DownloadsPage .SectionItemContent {
+  background: var(--dp-panel);
+  border: 1px solid var(--dp-line);
+  border-radius: var(--dp-radius-sm);
+  box-shadow: inset 0 1px 0 var(--dp-sheen);
+}
+
+body.DesktopUI .DownloadsPage .SectionItem:hover .SectionItemContent {
+  border-color: var(--dp-accent-line);
+  background: var(--dp-panel-raised);
+}
+
+body.DesktopUI .DownloadsPage .DownloadItemName,
+body.DesktopUI .DownloadsPage .SectionItemStatus {
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .DownloadsPage .SectionTitle,
+body.DesktopUI .DownloadsPage .TitleAndCount,
+body.DesktopUI .DownloadsPage .Queue,
+body.DesktopUI .DownloadsPage .AutoUpdate {
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .DownloadsPage .AutoUpdateHours {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .DownloadsPage .EmptyQueue,
+body.DesktopUI .DownloadsPage .EmptyTransfers {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px dashed var(--dp-line-strong);
+  border-radius: var(--dp-radius);
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .DownloadsPage .EmptyQueue .Message,
+body.DesktopUI .DownloadsPage .EmptyTransfers .Message {
+  color: var(--dp-text-muted) !important;
+}
+
+body.DesktopUI .DownloadsPage .RemoveAllButton,
+body.DesktopUI .DownloadsPage .ReloadButton,
+body.DesktopUI .DownloadsPage .SettingsButton,
+body.DesktopUI .DownloadsPage .RemoveFromQueue {
+  background: var(--dp-field) !important;
+  border: 1px solid var(--dp-line-strong) !important;
+  border-radius: var(--dp-radius-sm);
+  color: var(--dp-text) !important;
+}
+
+body.DesktopUI .DownloadsPage .RemoveAllButton:hover,
+body.DesktopUI .DownloadsPage .ReloadButton:hover,
+body.DesktopUI .DownloadsPage .SettingsButton:hover,
+body.DesktopUI .DownloadsPage .RemoveFromQueue:hover {
+  background: var(--dp-field-hover) !important;
+  border-color: var(--dp-accent-line) !important;
 }

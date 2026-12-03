@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" role="img" aria-labelledby="cosmicConstellationTitle">
+  <title id="cosmicConstellationTitle">Cosmic Voyager original constellation chart</title>
+  <defs>
+    <linearGradient id="cc1" x1="80" y1="280" x2="580" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6D7CFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E2D9FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cc2" x1="0" y1="0" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#6D7CFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Faint orbital arcs -->
+  <g stroke="#A78BFA" stroke-opacity="0.14" stroke-width="1">
+    <ellipse cx="300" cy="300" rx="270" ry="120"/>
+    <ellipse cx="300" cy="300" rx="200" ry="88"/>
+    <ellipse cx="300" cy="300" rx="130" ry="56"/>
+  </g>
+
+  <!-- Constellation links -->
+  <g stroke="url(#cc1)" stroke-width="1" stroke-linecap="round">
+    <path d="M118 216 176 150 262 186 330 118 408 172 492 96"/>
+    <path d="M176 150 244 96 330 118" opacity="0.7"/>
+    <path d="M262 186 330 118" opacity="0.9"/>
+    <path d="M330 118 386 52" opacity="0.55"/>
+    <path d="M408 172 492 96" opacity="0.8"/>
+    <path d="M408 172 452 240" opacity="0.4"/>
+  </g>
+
+  <!-- Star nodes -->
+  <g fill="#E2D9FF">
+    <circle cx="118" cy="216" r="1.6" opacity="0.7"/>
+    <circle cx="176" cy="150" r="2.4" opacity="0.9"/>
+    <circle cx="244" cy="96" r="1.4" opacity="0.6"/>
+    <circle cx="262" cy="186" r="1.8" opacity="0.8"/>
+    <circle cx="330" cy="118" r="3.0" opacity="1"/>
+    <circle cx="386" cy="52" r="1.3" opacity="0.55"/>
+    <circle cx="408" cy="172" r="2.2" opacity="0.85"/>
+    <circle cx="452" cy="240" r="1.5" opacity="0.6"/>
+    <circle cx="492" cy="96" r="2.6" opacity="0.9"/>
+  </g>
+
+  <!-- Guide star with crosshair -->
+  <g stroke="#A78BFA" stroke-opacity="0.7" stroke-width="1">
+    <path d="M330 96v44M308 118h44"/>
+    <circle cx="330" cy="118" r="9" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- Ambient wash -->
+  <rect width="640" height="320" fill="url(#cc2)"/>
+</svg>

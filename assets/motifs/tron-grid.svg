@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="tr1" x1="0" y1="320" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5FB6FF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#5FB6FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tr2" x1="0" y1="160" x2="640" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2F7BFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#D6EFFF" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#tr1)" stroke-width="1">
+    <path d="M0 320 260 120M80 320 300 120M160 320 340 120M240 320 380 120M320 320 420 120M400 320 460 120M480 320 500 120M560 320 540 120M640 320 580 120"/>
+  </g>
+  <g stroke="#5FB6FF" stroke-opacity=".18" stroke-width="1">
+    <path d="M0 220h640M0 260h640M0 300h640"/>
+  </g>
+  <g stroke="url(#tr2)" stroke-width="1.4">
+    <path d="M360 84h180M380 96h120M400 108h78"/>
+  </g>
+  <g stroke="#D6EFFF" stroke-width="1.4" opacity=".7">
+    <path d="M84 64v28M70 78h28M540 44v18M531 53h18"/>
+  </g>
+  <path d="M118 116h86v2h-86zM132 124h58v2h-58z" fill="#5FB6FF" opacity=".55"/>
+</svg>

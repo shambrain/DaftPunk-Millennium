@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="cd1" x1="0" y1="0" x2="640" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE3A8" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#C9A46A" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#F4E3BE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cd2" x1="0" y1="0" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE3A8" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#C9A46A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#cd1)" stroke-width="1">
+    <path d="M56 0v320M72 0v320M88 0v320" opacity=".5"/>
+    <path d="M552 0v320M568 0v320M584 0v320" opacity=".35"/>
+  </g>
+  <g stroke="url(#cd2)" stroke-width="2">
+    <path d="M128 240h384"/>
+    <path d="M152 252h336"/>
+    <path d="M176 264h288"/>
+  </g>
+  <g stroke="#E8C88A" stroke-width="1.2" opacity=".6">
+    <path d="M320 60c-46 0-84 38-84 84s38 84 84 84 84-38 84-84-38-84-84-84Z"/>
+    <path d="M320 84c-33 0-60 27-60 60s27 60 60 60 60-27 60-60-27-60-60-60Z" opacity=".7"/>
+    <path d="M320 108c-20 0-36 16-36 36s16 36 36 36 36-16 36-36-16-36-36-36Z" opacity=".45"/>
+  </g>
+  <g fill="#FFE3A8">
+    <rect x="124" y="220" width="4" height="4" opacity=".7"/>
+    <rect x="512" y="220" width="4" height="4" opacity=".7"/>
+    <rect x="318" y="46" width="4" height="4" opacity=".5"/>
+  </g>
+</svg>

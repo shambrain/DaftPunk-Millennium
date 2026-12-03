@@ -16,7 +16,8 @@
 | Static validation (JSON/CSS/SVG/TTF/assets) | Passed |
 | Steam + Millennium runtime — library, game details, Friends/Chat, Settings, store shell | Runtime tested |
 | All seven eras rendered in the live client | Visually inspected |
-| Big Picture | Not yet verified |
+| Big Picture | Runtime tested (2026-12-03) - the sheet was rewritten against the live class set, and the era motif was fixed (it was returning HTTP 404 in every era) |
+| Quick Access, Big Picture main menu, toast popups | Not themeable on this host - they are Chromium `browserviewpopup` targets that receive no Millennium CSS (measured) |
 | Full chat interaction matrix, DPI/multi-monitor, keyboard-only pass | Not yet verified |
 | Community pages, store checkout | Not yet verified |
 
@@ -38,7 +39,7 @@ A complete material system rather than a recolour:
   6. **Cosmic Voyager** — indigo space, static starfield, violet instrumentation.
   7. **Classic Discovery** — brushed aluminium, antique gold, matte and high-contrast.
 - **Original assets** — twin-helmet mark, compact visor mark, visor light, grid and spectrum SVGs, plus generated preview artwork.
-- **Bundled typography** — Chakra Petch Regular/SemiBold/Bold TTF (SIL OFL 1.1), with a system-font fallback option.
+- **Bundled typography** — Chakra Petch Regular/SemiBold/Bold TTF, plus era display faces Orbitron, Audiowide and Cormorant (all SIL OFL 1.1), with a system-font fallback option.
 - **No JavaScript** — no polling, timers, random styling, fixed overlays or MutationObservers. Everything is CSS and documented Millennium configuration.
 
 ### In-client framing, not a fake OS titlebar
@@ -60,7 +61,7 @@ The theme was authored and tested against the Steam client with changelist **111
 
 ## Installation
 
-1. Download `DaftPunk-Millennium-3.0.0.zip` from the releases page (or clone this repository).
+1. Download `DaftPunk-Millennium-3.1.0.zip` from the releases page (or clone this repository).
 2. Close Steam.
 3. Extract the folder so that `skin.json` sits directly inside:
 
@@ -118,7 +119,7 @@ DaftPunk-Millennium/
 ├── themes/                    # seven era stylesheets
 ├── options/                   # motion, density, frame, typography
 ├── assets/
-│   ├── fonts/                 # Chakra Petch TTF + OFL
+│   ├── fonts/                 # Chakra Petch, Orbitron, Audiowide, Cormorant TTF + OFL
 │   ├── *.svg                  # original marks and motifs
 │   └── previews/              # original design preview artwork
 ├── docs/DESIGN_RESEARCH.md
@@ -138,7 +139,8 @@ No `.steamui_*` guesses, no global `* { color: … }` recolouring, no universal 
 
 - **Steam updates can rename generated classes.** Semantic classes are preferred, but Valve can still change the desktop DOM. Report a broken surface with the Steam changelist and a screenshot.
 - **Native Windows titlebar is not replaceable by Millennium.** The theme draws an in-client frame only.
-- **Big Picture** receives a token/typography remap, not a full layout redesign. It has not been runtime-verified here.
+- **Big Picture** receives a colour/material remap, not a full layout redesign. It was runtime-verified on 2026-12-03. Quick Access, the Big Picture main menu and notification toasts are Chromium `browserviewpopup` targets that receive no Millennium CSS, so they keep Steam's native palette.
+- **Asset URLs inside custom properties must be absolute.** A `url()` used inside a CSS custom property is resolved against a different base than one used directly in `background-image`; the relative `../assets/...` form was measured resolving to `/v1/themes/assets/...` and returning **404**, which silently removed every era motif. The era sheets use the absolute `https://millennium.host/v1/themes/DaftPunk-Millennium/assets/...` form. `@font-face src` is unaffected and still uses relative paths.
 - **Store/community pages** ship their own CSS after theme injection, so the theme uses raised-specificity rules and only changes colour, surfaces and typography. Checkout flows and prices keep their native hierarchy.
 - **Reduced motion** is respected in CSS and in the Overdrive option.
 - **Millennium version differences**: verified against Millennium Core 2.30.0. Newer 3.x releases may change settings rendering or update handling; the theme uses documented `Patches`, `Conditions` and vanilla CSS only.
@@ -162,7 +164,7 @@ Runtime verification used the installed Steam client with `-cef-enable-debugging
 ## License and credits
 
 - Theme code and original artwork: **MIT** — see [LICENSE](LICENSE).
-- Chakra Petch: **SIL Open Font License 1.1** — see `assets/fonts/OFL.txt`.
+- Chakra Petch, Orbitron, Audiowide, Cormorant: **SIL Open Font License 1.1** — see the `OFL*.txt` files in `assets/fonts/`.
 - Built for [Millennium](https://github.com/SteamClientHomebrew/Millennium). Millennium is MIT-licensed; no Millennium code is bundled.
 - Design research references are listed in [docs/DESIGN_RESEARCH.md](docs/DESIGN_RESEARCH.md). No third-party artwork is shipped.
 

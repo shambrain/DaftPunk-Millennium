@@ -1,8 +1,24 @@
-/* ERA 07 — CLASSIC DISCOVERY
-   Silver chrome and antique gold. Matte, high-contrast, editorial. No glow,
-   no ambience: the design equivalent of a brushed aluminium record sleeve. */
+/* ============================================================================
+   ERA 07 — CLASSIC DISCOVERY
+   ----------------------------------------------------------------------------
+   Art direction: a brushed-aluminium record sleeve — the archival print. Matte
+   silver, antique gold, high contrast, and no glow at all. The type is the one
+   era in the set that does not shout: normal-case, tight, engraved editorial,
+   like a serial-plate or sleeve liner note. Surfaces are hairline-framed
+   aluminium plates; nothing blooms, nothing animates.
 
-:root {
+   Palette   : aluminium grey + antique gold #D8B26A + silver #A8ADB5
+   Typography: Chakra Petch, normal-case 600 at 0.04em, engraved; lining numerals
+   Material  : brushed aluminium plate (horizontal micro-stripes), white hairline,
+               no glow, 6px radius
+   Motion    : subtle, standard easing; deliberately static — no ambient motion
+   Signature : the brushed aluminium texture and the normal-case editorial type
+   ============================================================================ */
+
+/* ============================================================================
+   1.0 PALETTE & MATERIAL TOKENS
+   ============================================================================ */
+:root:root {
   --dp-void: #0c0c0e;
   --dp-black: #101012;
   --dp-ink: #151518;
@@ -10,29 +26,71 @@
   --dp-panel-solid: #1d1d21;
   --dp-panel-raised: rgba(43, 43, 48, 0.94);
   --dp-panel-sunken: rgba(17, 17, 20, 0.9);
+
+  /* True neutral aluminium chrome. */
+  --dp-chrome-hi: #f8f8fa;
+  --dp-chrome-mid: #c4c6cc;
+  --dp-chrome-low: #7c7e85;
+  --dp-sheen: rgba(255, 255, 255, 0.08);
+
   --dp-line: rgba(255, 255, 255, 0.12);
   --dp-line-strong: rgba(255, 255, 255, 0.24);
+
   --dp-text: #f6f6f7;
   --dp-text-soft: #d2d3d6;
   --dp-text-muted: #a0a2a8;
   --dp-text-dim: #7a7c82;
+
   --dp-accent: #d8b26a;
   --dp-accent-hi: #f2dfb4;
   --dp-accent-soft: rgba(216, 178, 106, 0.12);
   --dp-accent-line: rgba(216, 178, 106, 0.46);
   --dp-secondary: #a8adb5;
-  --dp-glow: rgba(216, 178, 106, 0.16);
+  --dp-glow: rgba(216, 178, 106, 0.05);
+
   --dp-topbar-bg: linear-gradient(180deg, #26262b 0%, #131316 55%, #0d0d0f 100%);
   --dp-sidebar-bg: linear-gradient(180deg, #1a1a1e 0%, #0c0c0e 100%);
   --dp-wordmark-color: #f2dfb4;
   --dp-wordmark-glow: none;
+
+  /* Geometry — quiet rectangular plates. */
   --dp-radius: 6px;
   --dp-radius-sm: 4px;
   --dp-radius-lg: 8px;
-  --dp-display-weight: 700;
-  --dp-display-spacing: 0.16em;
+  --dp-radius-pill: 6px;
+
+  --dp-field: rgba(17, 17, 20, 0.86);
+  --dp-field-hover: rgba(38, 38, 43, 0.94);
+  --dp-link: #f2dfb4;
+
+  /* Absolute URL: a custom-property url() is resolved against a different
+     base than a background-image url(), and the relative `../assets/` form
+     was measured resolving to /v1/themes/assets/... -> HTTP 404. */
+  --dp-motif: url("https://millennium.host/v1/themes/DaftPunk-Millennium/assets/motifs/classic-pinstripe.svg");
+  --dp-motif-opacity: 0.3;
+  --dp-motif-size: 100% auto;
+  --dp-motif-position: center top;
 }
 
+/* ============================================================================
+   2.0 TYPOGRAPHIC VOICE — engraved, normal-case editorial
+   ============================================================================ */
+:root:root {
+  --dp-display-weight: 600;
+  --dp-display-spacing: 0.04em;
+  --dp-display-transform: none;
+  --dp-display-style: normal;
+  --dp-font-lettering: var(--dp-font-display, "Motiva Sans", "Segoe UI", sans-serif);
+  --dp-label-spacing: 0.06em;
+  --dp-numeric: lining-nums;
+
+  /* Standard, restrained easing. This era does not animate. */
+  --dp-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ============================================================================
+   3.0 CANVAS — aluminium grey, vertical brush, no bloom
+   ============================================================================ */
 body.DesktopUI #root,
 body.DesktopUI .Root {
   background:
@@ -46,6 +104,15 @@ body.DesktopUI .Root {
     linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0, transparent 140px);
 }
 
+/* Motif: pinstripe + concentric record rings, kept very quiet (no glow). */
+body.DesktopUI .LibraryHome::before {
+  mix-blend-mode: normal;
+  opacity: var(--dp-motif-opacity);
+}
+
+/* ============================================================================
+   4.0 HEADER & NAVIGATION — brushed aluminium sheen
+   ============================================================================ */
 .TopBar {
   background:
     linear-gradient(180deg, #26262b 0%, #131316 55%, #0d0d0f 100%) !important;
@@ -53,7 +120,32 @@ body.DesktopUI .Root {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Brushed aluminium sheen on the primary navigation. */
+/* Chrome-brushed top bar. */
+body.DesktopUI .TopBar,
+body.DesktopUI .SuperNav {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px) !important;
+}
+
+body.DesktopUI .SuperNav .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton {
+  border-radius: 0;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+body.DesktopUI .SuperNavMenu.Selected .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton.Selected {
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, var(--dp-accent-hi), var(--dp-accent)) !important;
+  color: #111 !important;
+  box-shadow:
+    inset 0 -2px 0 #d8b26a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  text-shadow: none;
+}
+
 .SuperNav .MenuButton:hover,
 .SuperNavMenu .MenuButton:hover {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
@@ -67,6 +159,26 @@ body.DesktopUI .Root {
   box-shadow:
     inset 0 -1px 0 var(--dp-accent),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================================
+   5.0 CARDS — aluminium plate, white hairline, no coloured bloom
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox {
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+body.DesktopUI .LibraryItemBox:hover {
+  border-color: rgba(242, 223, 180, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 28px rgba(0, 0, 0, 0.6);
 }
 
 .LibraryItemBox {
@@ -83,6 +195,9 @@ body.DesktopUI .Root {
     0 12px 26px rgba(0, 0, 0, 0.55);
 }
 
+/* ============================================================================
+   6.0 PLAY BAR & DETAILS PANELS
+   ============================================================================ */
 .PlayButton,
 ._3ydigb6zZAjJ0JCDgHwSYA.PlayButton {
   background: linear-gradient(180deg, #f2dfb4, #d8b26a 58%, #a98a4b);
@@ -95,4 +210,113 @@ body.DesktopUI .Root {
   background: linear-gradient(180deg, rgba(40, 40, 45, 0.8), rgba(22, 22, 26, 0.85));
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.DesktopUI .AppDetailsSection {
+  border-radius: 4px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px);
+}
+
+body.DesktopUI .BottomBarContainer,
+body.DesktopUI .BottomBar,
+body.DesktopUI .URLBarReplacement {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.DesktopUI .AdvancedSearchPane {
+  border-radius: 3px;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7);
+}
+
+body.DesktopUI .AdvancedSearchPane .DialogHeader {
+  border-bottom: 1px solid rgba(216, 178, 106, 0.3);
+}
+
+body.DesktopUI .GameListEntryContainer.Selected,
+body.DesktopUI .GameListHomeAndSearch .HomeBox.Selected {
+  box-shadow: inset 3px 0 0 #d8b26a !important;
+}
+
+/* ============================================================================
+   7.0 LETTERING & NUMBERS — engraved, normal-case
+   ============================================================================ */
+body.DesktopUI .SectionName,
+body.DesktopUI .LibraryHome .SectionHeader,
+body.DesktopUI .LibraryHome h2,
+body.DesktopUI .AppDetailsSection h2,
+body.DesktopUI .DialogHeader,
+body.DesktopUI .notificationGeneralHeader,
+body.DesktopUI .HeaderPageControls .Name,
+body.DesktopUI .UpdatesContainer .Name {
+  font-family: var(--dp-font-lettering);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* The wordmark remains an engraved brass plate (content is uppercase literal). */
+body.DesktopUI .LeftListSizableContainer::before,
+body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::before {
+  font-family: var(--dp-font-lettering);
+  letter-spacing: 0.16em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.DesktopUI .DownloadProgressBar,
+body.DesktopUI .NavTimer,
+body.DesktopUI .NavTimer .Message,
+body.DesktopUI .EventTimeSpan,
+body.DesktopUI .DownloadsPage .SingleStat .Value,
+body.DesktopUI .SingleStatText {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   8.0 FRIENDS & CHAT — hairline rules, square tabs
+   ============================================================================ */
+.friendsui-container .ChatTabs.titleBarContainer,
+.friendsui-container .titleBarContainer,
+.friendsui-container .ChatTabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.friendsui-container .ChatTab,
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  border-radius: 0;
+}
+
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  box-shadow: inset 0 -2px 0 #d8b26a;
+}
+
+.friendsui-container .ChatMessageBlock:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 2px 0 0 #d8b26a;
+}
+
+.friendsui-container .chatTextarea,
+.friendsui-container .reaction {
+  border-radius: 2px !important;
+}
+
+.friendsui-container .friendListHeaderContainer .playerName,
+.friendsui-container .friendListHeaderContainer .gameName {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   9.0 MOTION PERSONALITY — restrained; intentionally no ambient motion
+   Classic Discovery is the era that stays still. Hover states use the standard
+   easing and a one-pixel lift; no keyframes are defined here on purpose.
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox,
+body.DesktopUI .AppDetailsSection,
+body.DesktopUI .PlayBar {
+  transition-timing-function: var(--dp-ease);
 }

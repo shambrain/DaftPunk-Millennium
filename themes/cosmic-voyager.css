@@ -1,8 +1,23 @@
-/* ERA 06 — COSMIC VOYAGER
-   Deep indigo space, violet instrumentation, a static starfield with a slow
-   twinkle only when Overdrive motion is selected. */
+/* ============================================================================
+   ERA 06 — COSMIC VOYAGER
+   ----------------------------------------------------------------------------
+   Art direction: a deep-space observatory console. Indigo void, violet
+   instrumentation and a static starfield that only twinkles in Overdrive. The
+   type is a wide, airy, light-weight Chakra Petch — "space instrumentation"
+   lettering, not a shout. Panels read as instrument glass: deep, with a single
+   internal highlight, floating above the stars.
 
-:root {
+   Palette   : indigo void + violet #A78BFA + ultramarine #6D7CFF
+   Typography: Chakra Petch, uppercase 400 at 0.26em (light & airy), tabular
+   Material  : deep indigo glass, one internal top highlight, soft 14px radius
+   Motion    : slow, floaty; Overdrive wakes the starfield twinkle
+   Signature : the starfield + original constellation chart
+   ============================================================================ */
+
+/* ============================================================================
+   1.0 PALETTE & MATERIAL TOKENS
+   ============================================================================ */
+:root:root {
   --dp-void: #04040f;
   --dp-black: #060616;
   --dp-ink: #0a0a20;
@@ -10,29 +25,71 @@
   --dp-panel-solid: #0d0d26;
   --dp-panel-raised: rgba(24, 22, 58, 0.94);
   --dp-panel-sunken: rgba(6, 6, 18, 0.85);
+
+  /* Violet starlight chrome. */
+  --dp-chrome-hi: #f1edff;
+  --dp-chrome-mid: #b4a9e8;
+  --dp-chrome-low: #6b5f9e;
+  --dp-sheen: rgba(226, 217, 255, 0.07);
+
   --dp-line: rgba(180, 170, 255, 0.16);
   --dp-line-strong: rgba(180, 170, 255, 0.34);
+
   --dp-text: #f1efff;
   --dp-text-soft: #c8c2f2;
   --dp-text-muted: #948cc4;
   --dp-text-dim: #6b6596;
+
   --dp-accent: #a78bfa;
   --dp-accent-hi: #e2d9ff;
   --dp-accent-soft: rgba(167, 139, 250, 0.16);
   --dp-accent-line: rgba(167, 139, 250, 0.55);
   --dp-secondary: #6d7cff;
   --dp-glow: rgba(167, 139, 250, 0.4);
+
   --dp-topbar-bg: linear-gradient(180deg, rgba(13,13,38,.98), rgba(4,4,15,.98));
   --dp-sidebar-bg: linear-gradient(180deg, rgba(11,11,34,.97), rgba(4,4,15,.99));
   --dp-wordmark-color: #e2d9ff;
   --dp-wordmark-glow: 0 0 24px rgba(167,139,250,.6);
+
+  /* Geometry — soft rounded glass. */
   --dp-radius: 14px;
   --dp-radius-sm: 9px;
   --dp-radius-lg: 20px;
-  --dp-display-weight: 600;
-  --dp-display-spacing: 0.14em;
+  --dp-radius-pill: 999px;
+
+  --dp-field: rgba(9, 9, 24, 0.86);
+  --dp-field-hover: rgba(24, 22, 55, 0.95);
+  --dp-link: #e2d9ff;
+
+  /* Absolute URL: a custom-property url() is resolved against a different
+     base than a background-image url(), and the relative `../assets/` form
+     was measured resolving to /v1/themes/assets/... -> HTTP 404. */
+  --dp-motif: url("https://millennium.host/v1/themes/DaftPunk-Millennium/assets/motifs/cosmic-nebula.svg");
+  --dp-motif-opacity: 0.55;
+  --dp-motif-size: min(740px, 62%) auto;
+  --dp-motif-position: right -20px top -16px;
 }
 
+/* ============================================================================
+   2.0 TYPOGRAPHIC VOICE — airy instrumentation
+   ============================================================================ */
+:root:root {
+  --dp-display-weight: 400;
+  --dp-display-spacing: 0.26em;
+  --dp-display-transform: uppercase;
+  --dp-display-style: normal;
+  --dp-font-lettering: var(--dp-font-display, "Motiva Sans", "Segoe UI", sans-serif);
+  --dp-label-spacing: 0.16em;
+  --dp-numeric: tabular-nums;
+
+  /* Slow, weightless motion. */
+  --dp-ease: cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+/* ============================================================================
+   3.0 CANVAS — indigo void, starfield, violet nebula
+   ============================================================================ */
 body.DesktopUI #root,
 body.DesktopUI .Root {
   background:
@@ -54,11 +111,51 @@ body.DesktopUI .Root {
   background-size: 120px 120px, auto;
 }
 
+/* Motif: nebula wash screened over the canvas. */
+body.DesktopUI .LibraryHome::before {
+  mix-blend-mode: screen;
+  opacity: var(--dp-motif-opacity);
+}
+
+/* A second register draws the original constellation chart lower-left. */
+body.DesktopUI .LibraryHome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -40px;
+  bottom: -20px;
+  width: min(560px, 46%);
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("https://millennium.host/v1/themes/DaftPunk-Millennium/assets/motifs/cosmic-constellation.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: screen;
+}
+
+/* ============================================================================
+   4.0 HEADER & NAVIGATION — violet starlight pills
+   ============================================================================ */
 .TopBar {
   background: linear-gradient(180deg, rgba(13, 13, 34, 0.98), rgba(4, 4, 12, 0.98)) !important;
   box-shadow:
     inset 0 -1px 0 rgba(167, 139, 250, 0.26),
     0 0 30px -16px rgba(167, 139, 250, 0.8);
+}
+
+body.DesktopUI .SuperNav .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton {
+  border-radius: 999px;
+  letter-spacing: 0.12em;
+}
+
+body.DesktopUI .SuperNavMenu.Selected .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton.Selected {
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 217, 255, 0.32),
+    0 0 24px -8px rgba(167, 139, 250, 0.75) !important;
 }
 
 .SuperNavMenu.Selected .MenuButton,
@@ -69,6 +166,36 @@ body.DesktopUI .Root {
     0 0 20px -6px rgba(167, 139, 250, 0.6);
 }
 
+/* ============================================================================
+   5.0 CARDS — instrument glass, single internal highlight
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox {
+  border-radius: 15px;
+  border: 1px solid rgba(180, 170, 255, 0.18);
+  background-image:
+    linear-gradient(180deg, rgba(226, 217, 255, 0.06), rgba(226, 217, 255, 0) 44%);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 217, 255, 0.1),
+    0 14px 32px rgba(0, 0, 0, 0.52);
+}
+
+body.DesktopUI .LibraryItemBox:hover {
+  border-color: rgba(226, 217, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 217, 255, 0.16),
+    0 18px 40px rgba(0, 0, 0, 0.58),
+    0 0 30px -12px rgba(167, 139, 250, 0.8);
+}
+
+.LibraryItemBox {
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.2),
+    0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================================
+   6.0 PLAY BAR & DETAILS PANELS
+   ============================================================================ */
 .PlayButton,
 ._3ydigb6zZAjJ0JCDgHwSYA.PlayButton {
   border-radius: var(--dp-radius-pill);
@@ -78,15 +205,111 @@ body.DesktopUI .Root {
     0 0 24px -6px rgba(167, 139, 250, 0.7);
 }
 
-.LibraryItemBox {
-  box-shadow:
-    0 0 0 1px rgba(167, 139, 250, 0.2),
-    0 14px 32px rgba(0, 0, 0, 0.5);
-}
-
 .AppDetailsSection {
   background: linear-gradient(180deg, rgba(20, 19, 48, 0.72), rgba(8, 8, 24, 0.74));
   border-color: rgba(180, 170, 255, 0.18);
+}
+
+body.DesktopUI .AppDetailsSection {
+  border-radius: 18px;
+  background-image:
+    linear-gradient(180deg, rgba(226, 217, 255, 0.04), rgba(226, 217, 255, 0) 44%);
+}
+
+body.DesktopUI .PlayBar {
+  border-radius: 999px;
+}
+
+body.DesktopUI .BottomBarContainer,
+body.DesktopUI .BottomBar,
+body.DesktopUI .URLBarReplacement {
+  border-top: 1px solid rgba(180, 170, 255, 0.22);
+}
+
+body.DesktopUI .AdvancedSearchPane {
+  border-radius: 18px;
+  border-color: rgba(180, 170, 255, 0.3);
+}
+
+body.DesktopUI .GameListEntryContainer.Selected,
+body.DesktopUI .GameListHomeAndSearch .HomeBox.Selected {
+  box-shadow:
+    inset 3px 0 0 #a78bfa,
+    inset 0 0 20px -12px rgba(167, 139, 250, 0.9) !important;
+}
+
+/* ============================================================================
+   7.0 LETTERING & NUMBERS — airy instrumentation
+   ============================================================================ */
+body.DesktopUI .SectionName,
+body.DesktopUI .LibraryHome .SectionHeader,
+body.DesktopUI .LibraryHome h2,
+body.DesktopUI .AppDetailsSection h2,
+body.DesktopUI .DialogHeader,
+body.DesktopUI .notificationGeneralHeader,
+body.DesktopUI .HeaderPageControls .Name,
+body.DesktopUI .UpdatesContainer .Name {
+  font-family: var(--dp-font-lettering);
+  font-variant-numeric: var(--dp-numeric);
+}
+
+body.DesktopUI .LeftListSizableContainer::before,
+body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::before {
+  font-family: var(--dp-font-lettering);
+  letter-spacing: 0.3em;
+  font-weight: 400;
+}
+
+body.DesktopUI .DownloadProgressBar,
+body.DesktopUI .NavTimer,
+body.DesktopUI .NavTimer .Message,
+body.DesktopUI .EventTimeSpan,
+body.DesktopUI .DownloadsPage .SingleStat .Value,
+body.DesktopUI .SingleStatText {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   8.0 FRIENDS & CHAT — soft tabs, starlight
+   ============================================================================ */
+.friendsui-container .ChatTabs.titleBarContainer,
+.friendsui-container .titleBarContainer,
+.friendsui-container .ChatTabs {
+  border-bottom: 1px solid rgba(180, 170, 255, 0.24);
+}
+
+.friendsui-container .ChatTab,
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  border-radius: 999px 999px 0 0;
+}
+
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  box-shadow: inset 0 -2px 0 #a78bfa;
+}
+
+.friendsui-container .ChatMessageBlock:hover {
+  background: rgba(167, 139, 250, 0.07) !important;
+  box-shadow: inset 2px 0 0 #a78bfa;
+}
+
+.friendsui-container .chatTextarea {
+  border-radius: 12px !important;
+}
+
+.friendsui-container .friendListHeaderContainer .playerName,
+.friendsui-container .friendListHeaderContainer .gameName {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   9.0 MOTION PERSONALITY — slow & weightless; the starfield wakes in Overdrive
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox,
+body.DesktopUI .AppDetailsSection,
+body.DesktopUI .PlayBar {
+  transition-timing-function: var(--dp-ease);
 }
 
 @keyframes dp-star-twinkle {
@@ -96,5 +319,12 @@ body.DesktopUI .Root {
 
 .SteamLogo,
 .SVGIcon_SteamLogo {
-  animation: dp-star-twinkle var(--dp-star-duration, 6s) ease-in-out infinite;
+  animation: dp-star-twinkle var(--dp-star-duration, 0s) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .SteamLogo,
+  .SVGIcon_SteamLogo {
+    animation: none;
+  }
 }

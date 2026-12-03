@@ -115,16 +115,35 @@ Verified in the live client:
 6. Chat invite primary button, composer focus ring, titlebar frame and tabs were visually checked.
 7. Store page background/font/accent rules applied despite store CSS loading after the theme.
 8. The native menu bar, window controls, chat controls and game launch button were left functional in the inspected states.
+9. **Big Picture (2026-12-03):** the sheet was rewritten against the live class set and verified. Measured in the live Big Picture target under Discovery Era: `.BasicUI` `rgb(6, 5, 4)` carrying the era motif `url(.../assets/motifs/discovery-chrome.svg)` plus the brass radial, `.BasicHome` `background-image: none`, `.BackgroundGlass` `rgba(6, 6, 8, 0.42)`, `.GreyBackground` `rgb(22, 17, 12)` (era-tinted, not Steam grey), `.BasicFooter` `rgba(6, 6, 8, 0.88)`, era ink `rgb(255, 247, 232)`. Screenshot: `daftpunk-bpm-after.png`.
+
+### Defects found and fixed during the 2026-12-03 Big Picture and asset pass
+
+| Finding | Severity | Evidence | Action |
+| --- | --- | --- | --- |
+| The whole Big Picture sheet targeted the removed `.gamepadui_*` class family | **Blocker for that surface** | Measured in the live Big Picture target: all 25 legacy selectors matched **0 elements**, while `BasicUI` = 1, `BasicHome` = 1, `BackgroundGlass` = 2, `GreyBackground` = 67, `LibraryItemBox` = 20, `Panel` = 207 | Sheet rewritten against the measured classes; Big Picture went from Steam-native black to the era's own field, brass motif and focus ring |
+| **Every era motif was silently missing (HTTP 404)** | **High - it defeated the era identity** | The `--dp-motif` custom property used `url("../assets/motifs/...")`. A `url()` inside a custom property is resolved by Chromium against a different base than one used directly in `background-image`; the rendered value was `https://millennium.host/v1/themes/assets/motifs/discovery-chrome.svg`, which returned **404**. Measured before/after with `fetch()` on the resolved URL | All 8 motif references (7 `--dp-motif` declarations + the cosmic-voyager `background-image`) changed to the absolute theme-root URL, verified **200** after reinstall. `@font-face src` references were checked separately and were already correct - all era fonts report `loaded` |
+| Quick Access, main menu and notification toasts cannot be themed at all | Host limitation, not fixable here | These are Chromium `browserviewpopup` targets. Measured stylesheet lists in all three contain only Steam's own `library.css`, `sp.css`, `gamerecording.css` (and `virtualkeyboard.css` for toasts) - **no Millennium sheet**, not even the `.*` base | Correct selectors for the verified classes are retained for hosts that do inject there; documented instead of claimed |
+
+### Defects found and fixed during the 2026-12-03 main-surface pass
+
+| Finding | Severity | Evidence | Action |
+| --- | --- | --- | --- |
+| Selected navigation was a solid gold highlighter bar | High - it dominated the tab row | `body.DesktopUI .SuperNavMenu.Selected .MenuButton` filled the whole word with `linear-gradient(accent-hi, accent)` and dark `#08080a` lettering, with no radius | Replaced with a gold-underlined plate: `--dp-accent-soft` fill, `--dp-accent-hi` ink, 2px accent keyline, theme radius |
+| Menu bar looked unthemed grey | Medium | `.RootMenuBar` used `opacity: 0.62`, compositing the ink down to Steam grey | Explicit theme ink with a hover state; no opacity dimming |
+| Window controls kept Steam grey | Medium | The theme targeted `.TitleBarControls .Button`; Steam actually tags them `.windowControlButton` / `title-area-icon` | Explicit control rules: theme ink, brass hover, red close hover, focus ring |
+| The brand mark was a 19px smudge | High - visible on every launch | The 48x48 visor SVG was painted at `19px 19px`, where its gold lines merged | Rendered at 22px on a padded, glowing lockup with the wordmark in era ink |
 
 ### Not verified
 
 - All seven eras loaded **by Millennium** via the settings UI. All seven were rendered in the live client via a controlled link swap and visually checked; two eras were loaded by Millennium itself.
-- Big Picture / Quick Access / MainMenu surfaces.
+- Quick Access, the Big Picture main menu and toast popups: they receive no Millennium CSS on this host (measured above), so they keep Steam's native palette.
 - Typing, sending, attachments, emoji/reactions, unread states, context menus in every chat state.
 - DPI scaling, multi-monitor, maximized/restored transitions.
 - Keyboard-only navigation and screen-reader behaviour.
 - Community pages and store checkout.
 - Windows 10.
+- Big Picture with a physical controller (entered with mouse/keyboard only).
 
 ---
 
@@ -133,7 +152,7 @@ Verified in the live client:
 1. **Steam DOM drift.** Hashed classes and some semantic classes can change. Semantic selectors are preferred, but a future client update may require small fixes.
 2. **Millennium version drift.** Tested on Core 2.30.0. Newer 3.x versions use the same documented schema but may change the settings UI or injection timing.
 3. **Store styling.** The store’s new front end loads CSS after themes; the current rules are specificity-safe but a major store redesign could override them.
-4. **Big Picture.** Token remap only; no visual verification.
+4. **Big Picture.** Now renders the era (verified 2026-12-03). Quick Access, the main menu and toast popups receive no Millennium CSS on this host and keep Steam's native palette; the controller path was not exercised.
 5. **Native chrome.** The Windows titlebar is not themed and cannot be themed by this mechanism.
 
 ---

@@ -3,6 +3,15 @@
    Big Picture is a separate Steam surface with its own token system. This file
    only remaps shared tokens and typography; it does not restructure layout or
    replace focus navigation.
+
+   SELECTOR NOTE (measured live, Millennium 3.6.3 + current Steam client):
+   this Steam build no longer uses the `.gamepadui_*` class family. Measured in
+   the live Big Picture target, all 25 legacy selectors (`.gamepadui_BasicUI`,
+   `.gamepadui_BasicHome`, `.gamepadui_Panel`, `.gamepadui_Focusable`, ...)
+   matched ZERO elements. The stable component classes that do exist are
+   `BasicUI`, `BasicHome`, `BackgroundGlass`, `DrawBackground`, `GreyBackground`,
+   `BasicFooter`, `LibraryItemBox`, `BasicGameCarouselItem`, `Panel`,
+   `Focusable` and `gpfocus`. The rules below target those measured classes.
    ============================================================================ */
 
 :root {
@@ -41,6 +50,216 @@ body {
 .DialogButton.Primary {
   background: linear-gradient(180deg, #ffd97a, #e8b341);
   color: #08080a;
+}
+
+/* ============================================================================
+   4.0 — BIG PICTURE / QUICK ACCESS / OVERLAY SURFACES
+   Era tokens flow in from themes/*.css, so the gamepad UI follows the selected
+   art direction. Layout, focus order and controller behaviour are untouched.
+   ============================================================================ */
+
+:root {
+  --dp-bp-void: var(--dp-void, #050506);
+  --dp-bp-panel: var(--dp-panel-solid, #101014);
+  --dp-bp-panel-2: var(--dp-panel-raised, #191920);
+  --dp-bp-line: var(--dp-line-strong, rgba(255, 255, 255, 0.18));
+  --dp-bp-text: var(--dp-text, #f3f4f6);
+  --dp-bp-soft: var(--dp-text-soft, #c9cdd4);
+  --dp-bp-muted: var(--dp-text-muted, #969ba5);
+}
+
+/* --- Base field ------------------------------------------------------------
+   `.BasicUI` paints #000 and `.BasicHome` paints an opaque near-black radial
+   over it; two stacked `.BackgroundGlass` layers add rgba(0, 0, 0, 0.7) on
+   top. All three are replaced so the era's own field, not Steam's black, is
+   the floor. The era motif is painted by the era sheet on the same element. */
+
+html:root .BasicUI {
+  background-color: var(--dp-bp-void) !important;
+  background-image:
+    var(--dp-motif, none),
+    radial-gradient(900px 520px at 14% -12%, var(--dp-accent-soft, rgba(232, 179, 65, 0.16)), transparent 64%),
+    radial-gradient(700px 460px at 92% 4%, var(--dp-accent-soft, rgba(232, 179, 65, 0.1)), transparent 62%),
+    linear-gradient(180deg, var(--dp-black, #08080a), var(--dp-bp-void)) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: right -60px top -40px, center, center, center;
+  background-size: min(900px, 70%) auto, auto, auto, cover;
+  color: var(--dp-bp-text) !important;
+}
+
+html:root :is(.BasicHome, .MainNavMenuMainSplit, .GamepadPage, .AppDetailsMain, .Content, .ContentWrapper) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root .BackgroundGlass,
+html:root .DrawBackground {
+  background-color: rgba(6, 6, 8, 0.42) !important;
+}
+
+/* Steam's own grey tile fallback, used while capsule art loads. */
+html:root .GreyBackground {
+  background-color: var(--dp-panel-solid, #101014) !important;
+}
+
+html:root .BasicFooter {
+  background: rgba(6, 6, 8, 0.88) !important;
+  border-top: 1px solid var(--dp-bp-line) !important;
+  color: var(--dp-bp-soft) !important;
+}
+
+html:root .BottomSection {
+  background: var(--dp-panel, rgba(16, 16, 20, 0.86)) !important;
+}
+
+html:root .Header {
+  color: var(--dp-bp-text) !important;
+}
+
+/* --- Type ------------------------------------------------------------------ */
+
+html:root .BasicUI :is(h1, h2, h3) {
+  color: var(--dp-bp-text) !important;
+  font-family: var(--dp-font-display, "Motiva Sans", sans-serif);
+  font-weight: var(--dp-display-weight, 700);
+  letter-spacing: var(--dp-display-spacing, 0.1em);
+  text-transform: var(--dp-display-transform, uppercase);
+}
+
+/* --- Overlays -------------------------------------------------------------- */
+
+html:root :is(.GamepadDialogOverlay, .FullModalOverlay, .ModalOverlayBackground) {
+  background: rgba(3, 3, 4, 0.74) !important;
+}
+
+html:root :is(.ModalOverlayContent, .GamepadDialogOverlay .Panel) {
+  background: linear-gradient(180deg, var(--dp-panel, rgba(16, 16, 20, 0.96)), var(--dp-panel-sunken, rgba(9, 9, 12, 0.98))) !important;
+  border: 1px solid var(--dp-bp-line) !important;
+  border-radius: var(--dp-radius-lg, 10px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -30px rgba(0, 0, 0, 0.9) !important;
+  color: var(--dp-bp-text) !important;
+}
+
+/* --- Focus ring stays visible on every era palette ------------------------- */
+
+html:root :is(.gpfocus, .gpfocuswithin) {
+  outline: 3px solid var(--dp-accent-hi, #ffd97a) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--dp-accent-soft, rgba(232, 179, 65, 0.24)) !important;
+}
+
+html:root .FocusRingRoot {
+  color: var(--dp-accent-hi, #ffd97a) !important;
+}
+
+/* --- Quick Access and main menu -------------------------------------------
+   Verified class names. On Millennium 3.6.3 these `browserviewpopup` targets
+   receive no Millennium CSS, so these rules are inert there; they are correct
+   for hosts that inject into them. */
+
+html:root .QuickAccessMenu {
+  background: rgba(9, 9, 12, 0.97) !important;
+  border-left: 1px solid var(--dp-bp-line) !important;
+  color: var(--dp-bp-soft) !important;
+}
+
+html:root .QuickAccessMenu .Menu {
+  background: transparent !important;
+}
+
+html:root .QuickAccessMenu .Selected {
+  background: var(--dp-accent-soft, rgba(232, 179, 65, 0.24)) !important;
+  border-radius: var(--dp-radius-sm, 6px) !important;
+  color: #ffffff !important;
+}
+
+html:root .QuickAccessMenu .PanelSectionTitle {
+  color: var(--dp-bp-muted) !important;
+}
+
+html:root .QuickAccessMenu .FieldLabel {
+  color: var(--dp-bp-soft) !important;
+}
+
+html:root .QuickAccessMenu .Toggle.On .ToggleRail {
+  background: var(--dp-accent, #e8b341) !important;
+}
+
+html:root .Menu.Panel:not(.QuickAccessMenu *) {
+  background: linear-gradient(180deg, var(--dp-panel, rgba(16, 16, 20, 0.96)), var(--dp-panel-sunken, rgba(9, 9, 12, 0.98))) !important;
+  border: 1px solid var(--dp-bp-line) !important;
+  border-radius: var(--dp-radius-lg, 10px) !important;
+  color: var(--dp-bp-soft) !important;
+}
+
+html:root .Item.Panel {
+  background: transparent !important;
+  border-radius: var(--dp-radius-sm, 6px) !important;
+  color: var(--dp-bp-soft) !important;
+}
+
+html:root .Item.Panel:hover,
+html:root .Item.Active {
+  background: var(--dp-accent-soft, rgba(232, 179, 65, 0.22)) !important;
+  color: var(--dp-bp-text) !important;
+}
+
+html:root .Item.Active .ItemLabel {
+  color: #ffffff !important;
+}
+
+html:root .ActiveDot {
+  background: var(--dp-accent, #e8b341) !important;
+}
+
+/* --- Primary action keeps the era light with dark lettering --------------- */
+
+html:root .DialogButton.Primary {
+  background: linear-gradient(180deg, var(--dp-accent-hi, #ffd97a), var(--dp-accent, #e8b341)) !important;
+  border: 1px solid var(--dp-accent, #e8b341) !important;
+  color: #08080a !important;
+  border-radius: var(--dp-radius-sm, 6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 0 22px -10px var(--dp-glow, rgba(232, 179, 65, 0.6)) !important;
+}
+
+/* --- Progress and notification surfaces ----------------------------------- */
+
+html:root .DialogProgressBar_ProgressBarContainer,
+html:root .DialogProgressBar_ProgressBar {
+  background: rgba(42, 43, 47, 0.9) !important;
+  border-radius: 999px;
+}
+
+html:root .DialogProgressBar_ProgressBar {
+  background: linear-gradient(90deg, var(--dp-accent, #e8b341), var(--dp-accent-hi, #ffd97a)) !important;
+}
+
+html:root .GamepadToastPlaceholder,
+html:root .SteamNotificationWrapper {
+  background: var(--dp-panel-solid, #101014) !important;
+  border: 1px solid var(--dp-bp-line) !important;
+  border-radius: var(--dp-radius, 6px) !important;
+  color: var(--dp-bp-text) !important;
+}
+
+/* Overlay browser and in-game overlay chrome. */
+.OverlayBrowser_Browser,
+.overlay_browser,
+.OverlayBrowser_Header,
+.overlay_ui {
+  background-color: var(--dp-bp-void) !important;
+  color: var(--dp-bp-text);
+}
+
+.OverlayBrowser_Header,
+.overlay_titlebar {
+  background:
+    linear-gradient(180deg, var(--dp-panel-solid, #101014), var(--dp-bp-void)) !important;
+  border-bottom: 1px solid var(--dp-line, rgba(255, 255, 255, 0.09));
 }
 
 @media (prefers-reduced-motion: reduce) {

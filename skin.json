@@ -1,8 +1,8 @@
 {
   "name": "Daft Punk Millennium",
   "author": "shambrain",
-  "description": "An art-directed retro-futuristic Steam theme: mirrored chrome, visor-light window framing, and seven distinct era variants built on original CSS artwork. No album art, no official affiliation.",
-  "version": "3.0.0",
+  "description": "An art-directed retro-futuristic Steam theme: mirrored chrome, visor-light window framing, and seven distinct era variants built on original CSS artwork. Each era carries its own palette, panel material, motion personality and display typeface (Orbitron, Audiowide and Cormorant are bundled alongside Chakra Petch). No album art, no official affiliation.",
+  "version": "3.1.1",
   "header_image": "https://raw.githubusercontent.com/shambrain/DaftPunk-Millennium/main/assets/previews/library-discovery.png",
   "splash_image": "https://raw.githubusercontent.com/shambrain/DaftPunk-Millennium/main/assets/previews/game-details-tron.png",
   "tags": [
@@ -86,29 +86,36 @@
   ],
   "Conditions": {
     "Era": {
-      "description": "Seven art directions built from the same chrome-and-light system. Each era changes material, geometry and motion, not just hue.",
+      "description": "Seven art directions, each with its own palette, panel material (chrome mirror, matte aluminium, glass, emissive grid, vinyl print), geometry, motion personality, typographic voice and background motif. Not one layout recoloured.",
       "default": "Discovery Era",
       "tab": "Era",
       "values": {
         "Discovery Era": {
+          "description": "Warm brass on matte black: engraved gold rules, diagonal hatch, heavy editorial uppercase.",
           "TargetCss": { "affects": [".*"], "src": "themes/discovery-era.css" }
         },
         "Get Lucky Disco": {
+          "description": "1970s champagne lounge: mirror-ball pink, plum glass, Cormorant italic serif, soft pills.",
           "TargetCss": { "affects": [".*"], "src": "themes/get-lucky-disco.css" }
         },
         "Cyan Visor": {
+          "description": "Cold laboratory oscilloscope: scanlines, chrome edges, terminal monospaced readouts.",
           "TargetCss": { "affects": [".*"], "src": "themes/cyan-visor.css" }
         },
         "Tron Legacy": {
+          "description": "Electric-blue linework on absolute black: perspective grid, angular brackets, Orbitron.",
           "TargetCss": { "affects": [".*"], "src": "themes/tron-legacy.css" }
         },
         "Neon Glow": {
+          "description": "Neon-sign alley: magenta and cyan tubes, double edges, Audiowide, pill controls.",
           "TargetCss": { "affects": [".*"], "src": "themes/neon-glow.css" }
         },
         "Cosmic Voyager": {
+          "description": "Deep-space observatory: indigo void, starfield and constellation chart, airy light type.",
           "TargetCss": { "affects": [".*"], "src": "themes/cosmic-voyager.css" }
         },
         "Classic Discovery": {
+          "description": "Brushed-aluminium record sleeve: matte, no glow, normal-case engraved editorial type.",
           "TargetCss": { "affects": [".*"], "src": "themes/classic-discovery.css" }
         }
       }
@@ -162,7 +169,7 @@
       }
     },
     "Typography": {
-      "description": "Helmet Display uses the bundled Chakra Petch TTF files. System Clean falls back to Steam's own font stack.",
+      "description": "Controls the body/UI font stack. Helmet Display uses the bundled Chakra Petch TTF files; System Clean falls back to Steam's own font stack. Era display faces (Orbitron, Audiowide, Cormorant) are era-owned lettering that always carry a system fallback and never block body text.",
       "default": "Helmet Display",
       "tab": "Typography",
       "values": {

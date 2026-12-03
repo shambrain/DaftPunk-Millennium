@@ -1,8 +1,41 @@
-/* ERA 02 — GET LUCKY DISCO
-   Champagne, mirror-ball pink and deep plum. Softer geometry, italic display,
-   dot-matrix mirror motif. Groove over grit. */
+/* ============================================================================
+   ERA 02 — GET LUCKY DISCO
+   ----------------------------------------------------------------------------
+   Art direction: a 1970s champagne lounge — plum velvet, mirror-ball pink and a
+   ceiling of scattered light. The type is an elegant italic serif (Cormorant),
+   not a techno face: this era grooves where the others machine. Soft pill
+   geometry, lit from within, and a champagne sheen that only breathes in
+   Overdrive.
 
-:root {
+   Palette   : plum #150B20 + mirror-ball pink #FF5FA2 + champagne #E8B341
+   Typography: Cormorant italic, sentence-case display, tight 0.02em, 600 weight;
+               UI stays Chakra Petch; lining numerals
+   Material  : deep plum glass, champagne top sheen, mirror-ball dot matrix
+   Motion    : springy overshoot; Overdrive adds a champagne breathe
+   Signature : the mirror-ball dot matrix and the champagne ray
+   ============================================================================ */
+
+/* ----- Era typeface: Cormorant (SIL OFL 1.1, see assets/fonts/OFL-Cormorant.txt) */
+@font-face {
+  font-family: "DP Cormorant";
+  src: url("../assets/fonts/Cormorant-VF.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DP Cormorant";
+  src: url("../assets/fonts/Cormorant-Italic-VF.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ============================================================================
+   1.0 PALETTE & MATERIAL TOKENS
+   ============================================================================ */
+:root:root {
   --dp-void: #0a0510;
   --dp-black: #0e0716;
   --dp-ink: #150b20;
@@ -10,30 +43,71 @@
   --dp-panel-solid: #1b0f26;
   --dp-panel-raised: rgba(45, 23, 60, 0.92);
   --dp-panel-sunken: rgba(14, 7, 21, 0.8);
+
+  /* Champagne-rose chrome. */
+  --dp-chrome-hi: #ffe9f4;
+  --dp-chrome-mid: #e0b6cd;
+  --dp-chrome-low: #8f6b80;
+  --dp-sheen: rgba(255, 220, 240, 0.08);
+
   --dp-line: rgba(255, 190, 230, 0.14);
   --dp-line-strong: rgba(255, 190, 230, 0.3);
+
   --dp-text: #fff3fb;
   --dp-text-soft: #e4c9de;
   --dp-text-muted: #b393ac;
   --dp-text-dim: #80627b;
+
   --dp-accent: #ff5fa2;
   --dp-accent-hi: #ffd1e6;
   --dp-accent-soft: rgba(255, 95, 162, 0.16);
   --dp-accent-line: rgba(255, 95, 162, 0.5);
   --dp-secondary: #e8b341;
   --dp-glow: rgba(255, 95, 162, 0.34);
+
   --dp-topbar-bg: linear-gradient(180deg, rgba(42,18,56,.98), rgba(12,6,18,.98));
   --dp-sidebar-bg: linear-gradient(180deg, rgba(30,15,42,.97), rgba(10,5,16,.99));
   --dp-wordmark-color: #ffd1e6;
   --dp-wordmark-glow: 0 0 22px rgba(255,95,162,.55);
+
+  /* Geometry — soft pills everywhere. */
   --dp-radius: 16px;
   --dp-radius-sm: 10px;
   --dp-radius-lg: 22px;
-  --dp-display-weight: 700;
-  --dp-display-spacing: 0.06em;
-  --dp-display-style: italic;
+  --dp-radius-pill: 999px;
+
+  --dp-field: rgba(22, 11, 32, 0.84);
+  --dp-field-hover: rgba(44, 22, 60, 0.94);
+  --dp-link: #ffd1e6;
+
+  /* Absolute URL: a custom-property url() is resolved against a different
+     base than a background-image url(), and the relative `../assets/` form
+     was measured resolving to /v1/themes/assets/... -> HTTP 404. */
+  --dp-motif: url("https://millennium.host/v1/themes/DaftPunk-Millennium/assets/motifs/get-lucky-rays.svg");
+  --dp-motif-opacity: 0.46;
+  --dp-motif-size: min(700px, 58%) auto;
+  --dp-motif-position: right -40px top -20px;
 }
 
+/* ============================================================================
+   2.0 TYPOGRAPHIC VOICE — italic serif, sentence case, tight
+   ============================================================================ */
+:root:root {
+  --dp-display-weight: 600;
+  --dp-display-spacing: 0.02em;
+  --dp-display-transform: none;
+  --dp-display-style: italic;
+  --dp-font-lettering: "DP Cormorant", var(--dp-font-display, "Motiva Sans", "Segoe UI", serif);
+  --dp-label-spacing: 0.08em;
+  --dp-numeric: lining-nums;
+
+  /* Springy, slightly playful motion. */
+  --dp-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================================
+   3.0 CANVAS — plum velvet, pink & champagne bloom, mirror-ball dots
+   ============================================================================ */
 body.DesktopUI #root,
 body.DesktopUI .Root {
   background:
@@ -42,7 +116,7 @@ body.DesktopUI .Root {
     linear-gradient(180deg, #0f0717 0%, #08040d 100%);
 }
 
-/* Mirror-ball dot matrix, static and very low contrast. */
+/* Mirror-ball dot matrix, static and low contrast. */
 .LibraryHome,
 ._3Sb2o_mQ30IDRh0C72QUUu {
   background-image:
@@ -51,12 +125,53 @@ body.DesktopUI .Root {
   background-size: 18px 18px, auto;
 }
 
+/* Motif: champagne rays screened over the plum canvas. */
+body.DesktopUI .LibraryHome::before {
+  mix-blend-mode: screen;
+  opacity: var(--dp-motif-opacity);
+}
+
+/* A second champagne ray register from the lower-left. */
+body.DesktopUI .LibraryHome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -80px;
+  bottom: -30px;
+  width: min(480px, 40%);
+  height: 260px;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image: var(--dp-motif);
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: screen;
+  transform: rotate(180deg);
+}
+
+/* ============================================================================
+   4.0 HEADER & NAVIGATION — champagne pills
+   ============================================================================ */
 .TopBar {
   background:
     linear-gradient(180deg, rgba(38, 20, 52, 0.98), rgba(12, 6, 18, 0.98)) !important;
   box-shadow:
     inset 0 -1px 0 rgba(255, 95, 162, 0.24),
     0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+body.DesktopUI .SuperNav .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton {
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+body.DesktopUI .SuperNavMenu.Selected .MenuButton,
+body.DesktopUI .SuperNavMenu .MenuButton.Selected {
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 22px -8px var(--dp-glow) !important;
 }
 
 .SuperNavMenu.Selected .MenuButton,
@@ -67,9 +182,25 @@ body.DesktopUI .Root {
     0 0 20px -6px var(--dp-glow);
 }
 
-.PlayButton,
-._3ydigb6zZAjJ0JCDgHwSYA.PlayButton {
-  border-radius: var(--dp-radius-pill);
+/* ============================================================================
+   5.0 CARDS — plum glass, champagne top sheen, pill corners
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 190, 230, 0.16);
+  background-image:
+    linear-gradient(180deg, rgba(255, 220, 240, 0.09), rgba(255, 220, 240, 0) 46%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 240, 0.14),
+    0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+body.DesktopUI .LibraryItemBox:hover {
+  border-color: rgba(255, 209, 230, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 240, 0.18),
+    0 20px 44px rgba(0, 0, 0, 0.55),
+    0 0 30px -10px var(--dp-glow);
 }
 
 .LibraryItemBox {
@@ -78,7 +209,160 @@ body.DesktopUI .Root {
     0 14px 30px rgba(0, 0, 0, 0.45);
 }
 
+/* ============================================================================
+   6.0 PLAY BAR & DETAILS PANELS
+   ============================================================================ */
+body.DesktopUI .PlayBar {
+  border-radius: 999px;
+}
+
+.PlayButton,
+._3ydigb6zZAjJ0JCDgHwSYA.PlayButton {
+  border-radius: var(--dp-radius-pill);
+}
+
 .AppDetailsSection {
   background:
     linear-gradient(180deg, rgba(38, 21, 50, 0.7), rgba(18, 9, 26, 0.72));
+}
+
+body.DesktopUI .AppDetailsSection {
+  border-radius: 20px;
+  border-color: rgba(255, 190, 230, 0.18);
+  background-image:
+    linear-gradient(180deg, rgba(255, 220, 240, 0.05), rgba(255, 220, 240, 0) 46%);
+}
+
+body.DesktopUI .BottomBarContainer,
+body.DesktopUI .BottomBar,
+body.DesktopUI .URLBarReplacement {
+  border-top: 1px solid rgba(255, 190, 230, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.DesktopUI .AdvancedSearchPane {
+  border-radius: 20px;
+  border-color: rgba(255, 190, 230, 0.28);
+}
+
+body.DesktopUI .AdvancedSearchPane .DialogHeader {
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+body.DesktopUI .GameListEntryContainer.Selected,
+body.DesktopUI .GameListHomeAndSearch .HomeBox.Selected {
+  box-shadow: inset 3px 0 0 #ff5fa2 !important;
+}
+
+/* ============================================================================
+   7.0 LETTERING & NUMBERS — the italic serif voice
+   ============================================================================ */
+body.DesktopUI .SectionName,
+body.DesktopUI .LibraryHome .SectionHeader,
+body.DesktopUI .LibraryHome h2,
+body.DesktopUI .AppDetailsSection h2,
+body.DesktopUI .DialogHeader,
+body.DesktopUI .notificationGeneralHeader,
+body.DesktopUI .HeaderPageControls .Name,
+body.DesktopUI .UpdatesContainer .Name {
+  font-family: var(--dp-font-lettering);
+  font-style: var(--dp-display-style);
+  letter-spacing: 0.01em;
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* The wordmark becomes an elegant italic serif signature. */
+body.DesktopUI .LeftListSizableContainer::before,
+body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::before {
+  font-family: var(--dp-font-lettering);
+  font-style: var(--dp-display-style);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-size: 22px;
+}
+
+body.DesktopUI .LeftListSizableContainer::after,
+body.DesktopUI ._9sPoVBFyE_vE87mnZJ5aB::after {
+  font-family: var(--dp-font-display, "Motiva Sans", sans-serif);
+  font-style: normal;
+}
+
+body.DesktopUI .DownloadProgressBar,
+body.DesktopUI .NavTimer,
+body.DesktopUI .NavTimer .Message,
+body.DesktopUI .EventTimeSpan,
+body.DesktopUI .DownloadsPage .SingleStat .Value,
+body.DesktopUI .SingleStatText {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   8.0 FRIENDS & CHAT — pill tabs, champagne sheen
+   ============================================================================ */
+.friendsui-container .ChatTabs.titleBarContainer,
+.friendsui-container .titleBarContainer,
+.friendsui-container .ChatTabs {
+  border-bottom: 1px solid rgba(255, 190, 230, 0.22);
+}
+
+.friendsui-container .ChatTab,
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  border-radius: 999px 999px 0 0;
+}
+
+.friendsui-container .ChatTab.Active,
+.friendsui-container .ChatTab.Focused {
+  box-shadow: inset 0 -2px 0 #ff5fa2;
+}
+
+.friendsui-container .ChatMessageBlock:hover {
+  background: rgba(255, 95, 162, 0.08) !important;
+  box-shadow: inset 2px 0 0 #ff5fa2;
+}
+
+.friendsui-container .chatEntry.Panel {
+  border-radius: 18px 18px 0 0;
+}
+
+.friendsui-container .chatTextarea {
+  border-radius: 999px !important;
+  padding-inline: 16px;
+}
+
+.friendsui-container .reaction {
+  border-radius: 999px !important;
+}
+
+.friendsui-container .friendListHeaderContainer .playerName,
+.friendsui-container .friendListHeaderContainer .gameName {
+  font-variant-numeric: var(--dp-numeric);
+}
+
+/* ============================================================================
+   9.0 MOTION PERSONALITY — springy, with an Overdrive champagne breathe
+   ============================================================================ */
+body.DesktopUI .LibraryItemBox,
+body.DesktopUI .AppDetailsSection,
+body.DesktopUI .PlayBar {
+  transition-timing-function: var(--dp-ease);
+}
+
+/* The champagne rays gently breathe in Overdrive (gated by --dp-star-duration). */
+@keyframes dp-disco-breathe {
+  0%, 100% { opacity: 0.46; }
+  50% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.DesktopUI .LibraryHome::before {
+    animation: dp-disco-breathe var(--dp-star-duration, 0s) ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.DesktopUI .LibraryHome::before {
+    animation: none;
+  }
 }
