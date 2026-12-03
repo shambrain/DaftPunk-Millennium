@@ -133,6 +133,7 @@ Verified in the live client:
 | Menu bar looked unthemed grey | Medium | `.RootMenuBar` used `opacity: 0.62`, compositing the ink down to Steam grey | Explicit theme ink with a hover state; no opacity dimming |
 | Window controls kept Steam grey | Medium | The theme targeted `.TitleBarControls .Button`; Steam actually tags them `.windowControlButton` / `title-area-icon` | Explicit control rules: theme ink, brass hover, red close hover, focus ring |
 | The brand mark was a 19px smudge | High - visible on every launch | The 48x48 visor SVG was painted at `19px 19px`, where its gold lines merged | Rendered at 22px on a padded, glowing lockup with the wordmark in era ink |
+| Settings window was fully Steam-palette | High - a whole window | `Steam Settings` is its own CEF surface; Steam paints `#2a2d34` page list, `#171d25` content and a grey wash over the era field | Page list, title, active item and title bar now use the era tokens; content cleared. The `ParentalButton` cards keep Steam's internals because a panel-root repaint renders their labels dim (measured) |
 
 ### Not verified
 
